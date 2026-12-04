@@ -1,0 +1,271 @@
+/* ── Vendors body ── */
+.vendors-body {
+  --amber-rgb: 196, 154, 90;
+  background: var(--cream);
+  padding: 0 var(--pad-x-wide);
+}
+
+/* ── Section nav (mirrors .lodging-nav / .gallery-nav) ── */
+.vendors-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding: 40px 0 32px;
+  border-bottom: 1px solid rgba(var(--forest-ui-rgb), 0.08);
+}
+.vendors-nav-link {
+  font-family: "Jost", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone);
+  text-decoration: none;
+}
+.vendors-nav-link:hover {
+  color: var(--amber);
+}
+
+/* ── Label key ── */
+.vendors-key {
+  padding: 32px 0 0;
+  max-width: 640px;
+}
+.vendors-key-heading {
+  font-family: "Jost", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 12px;
+}
+.vendors-key-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+}
+.vendors-key-list li {
+  font-family: "Jost", sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--stone);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Category sections ── */
+.vendors-section {
+  padding-top: 72px;
+  padding-bottom: 48px;
+  scroll-margin-top: 80px;
+}
+.vendors-section + .vendors-section {
+  border-top: 1px solid rgba(var(--forest-ui-rgb), 0.08);
+}
+
+/* ── Section eyebrow override ── */
+.vendors-section .section-eyebrow {
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+/* ── Section intro ── */
+.vendors-section-intro {
+  font-family: "Jost", sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--stone);
+  max-width: 640px;
+  margin-bottom: 32px;
+  margin-top: -8px;
+}
+.vendors-section-intro a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── DIY subgroup (florals) ── */
+.vendors-subgroup {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(var(--forest-ui-rgb), 0.06);
+}
+.vendors-subgroup-heading {
+  font-family: "Jost", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 8px;
+}
+.vendors-subgroup-intro {
+  font-family: "Jost", sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--stone);
+  max-width: 560px;
+  margin-bottom: 24px;
+}
+
+/* ── Vendor card grid ── */
+.vendors-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* ── Vendor card ── */
+.vendor-card {
+  background: var(--white);
+  border: 1px solid rgba(var(--forest-ui-rgb), 0.08);
+  border-top: 3px solid var(--amber);
+  padding: 24px 28px 20px;
+  display: flex;
+  flex-direction: column;
+}
+.vendor-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.vendor-card-name {
+  font-family: "Crimson Text", serif;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 400;
+  color: var(--forest);
+  line-height: 1.25;
+}
+
+/* ── Label pill ── */
+.vendor-card-label {
+  display: inline-block;
+  font-family: "Jost", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+.vendor-card-label--worked {
+  background: rgba(var(--forest-rgb), 0.07);
+  color: var(--forest);
+}
+.vendor-card-label--met {
+  background: rgba(var(--amber-rgb), 0.12);
+  color: var(--amber);
+}
+.vendor-card-label--heard {
+  background: rgba(var(--forest-ui-rgb), 0.06);
+  color: var(--stone);
+}
+
+/* ── Blurb ── */
+.vendor-card-blurb {
+  font-family: "Jost", sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--stone);
+  margin-bottom: 8px;
+  flex: 1;
+}
+
+/* ── Based ── */
+.vendor-card-based {
+  font-family: "Jost", sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--stone);
+  opacity: 0.65;
+  margin-bottom: 14px;
+}
+
+/* ── Link row ── */
+.vendor-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(var(--forest-ui-rgb), 0.07);
+}
+.vendor-card-links:empty {
+  display: none;
+}
+.vendor-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(var(--forest-rgb), 0.35);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.vendor-card-link:hover {
+  color: var(--amber);
+}
+.vendor-card-link svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex-shrink: 0;
+}
+.vendor-card-link--labeled {
+  font-family: "Jost", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.vendor-card-link--labeled:hover {
+  color: var(--amber);
+}
+
+/* ── Footer note ── */
+.vendors-footer-note {
+  font-family: "Jost", sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(var(--forest-rgb), 0.3);
+  padding: 32px 0 72px;
+  letter-spacing: 0.03em;
+}
+
+/* ── Responsive: 900px ── */
+@media (max-width: 900px) {
+  .vendors-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .vendors-nav {
+    gap: 8px 24px;
+  }
+}
+
+/* ── Responsive: 599px ── */
+@media (max-width: 599px) {
+  .vendors-cards {
+    grid-template-columns: 1fr;
+  }
+  .vendors-key-list {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .vendor-card-top {
+    flex-direction: column;
+    gap: 6px;
+  }
+}

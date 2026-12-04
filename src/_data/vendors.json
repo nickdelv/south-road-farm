@@ -1,0 +1,540 @@
+{
+  "updated": "December 2026",
+  "labels": {
+    "worked": "Worked with us",
+    "met": "We know them",
+    "heard": "Heard great things"
+  },
+  "nav": [
+    { "id": "planning", "label": "Planning" },
+    { "id": "photography", "label": "Photo & video" },
+    { "id": "hair-makeup", "label": "Hair & makeup" },
+    { "id": "catering", "label": "Food & drink" },
+    { "id": "florals", "label": "Florals" },
+    { "id": "djs", "label": "Music" },
+    { "id": "signage", "label": "Signage & extras" },
+    { "id": "rentals", "label": "Rentals & logistics" }
+  ],
+  "categories": [
+    {
+      "id": "planning",
+      "name": "Planning & coordination",
+      "intro": "Every wedding here needs at least a day-of coordinator — someone whose only job that day is keeping things on schedule."
+    },
+    { "id": "photography", "name": "Photography" },
+    { "id": "video", "name": "Video" },
+    { "id": "hair-makeup", "name": "Hair & makeup" },
+    { "id": "catering", "name": "Catering" },
+    {
+      "id": "food-trucks",
+      "name": "Food trucks",
+      "intro": "Most couples here do at least one truck. Some do three."
+    },
+    { "id": "bar", "name": "Bar" },
+    { "id": "cakes", "name": "Cakes & desserts" },
+    {
+      "id": "coffee",
+      "name": "Coffee & treats",
+      "intro": "For the late-night lull or the morning after."
+    },
+    { "id": "florals", "name": "Florals" },
+    { "id": "djs", "name": "DJs" },
+    { "id": "bands", "name": "Bands & live music" },
+    { "id": "signage", "name": "Signage & stationery" },
+    { "id": "extras", "name": "Extras" },
+    { "id": "rentals", "name": "Rentals" },
+    {
+      "id": "transportation",
+      "name": "Transportation",
+      "intro": "See our <a href=\"/lodging/#transport\">lodging page</a> for the full transportation guide."
+    }
+  ],
+  "vendors": [
+    {
+      "name": "Breakaway Event Services",
+      "categories": ["planning"],
+      "label": "worked",
+      "blurb": "Full-service wedding planning and coordination across New England. Lauren is an absolute all-star.",
+      "based": "New England",
+      "instagram": "breakawayeventservices",
+      "website": "https://breakawayeventservices.com",
+      "facebook": "https://www.facebook.com/Breakawayeventsne/"
+    },
+    {
+      "name": "The Nightcap Bar Co.",
+      "categories": ["planning", "bar"],
+      "label": "worked",
+      "blurb": {
+        "planning": "Day-of coordination from the same crew that runs the bar. We love them.",
+        "bar": "Insured dry-hire bar out of a '57 and '69 Shasta and a horse trailer."
+      },
+      "based": "Central Maine",
+      "instagram": "thenightcapbarco",
+      "website": "https://thenightcapbarco.com",
+      "facebook": "https://www.facebook.com/Nightcapbarco/"
+    },
+    {
+      "name": "Petal & Pine Planning",
+      "categories": ["planning"],
+      "label": "met",
+      "blurb": "Weddings without the rulebook — bold, unconventional, or somewhere in between.",
+      "based": "Portland, ME",
+      "instagram": "petal.and.pine.planning",
+      "website": "https://www.petalandpineplanning.com",
+      "facebook": "https://www.facebook.com/p/Petal-Pine-61569394186828/"
+    },
+    {
+      "name": "Praks Planning",
+      "categories": ["planning"],
+      "label": "met",
+      "blurb": "Full-service planning with deep Maine vendor knowledge.",
+      "based": "Hiram, ME",
+      "instagram": "praksplanning",
+      "website": "https://www.praks-planning.com",
+      "facebook": "https://www.facebook.com/p/Praks-Planning-100092607098785/"
+    },
+    {
+      "name": "Strange Events",
+      "categories": ["planning"],
+      "label": "met",
+      "blurb": "Coordination, bartending, and event staffing. One call covers a lot.",
+      "based": "Mechanic Falls, ME",
+      "instagram": "strangeevents207",
+      "website": "https://strangeevents.org",
+      "facebook": "https://www.facebook.com/strangeevents207/"
+    },
+    {
+      "name": "Margit Anne Photography",
+      "categories": ["photography"],
+      "label": "worked",
+      "blurb": "Fine art portraits and documentary wedding coverage.",
+      "based": "New England",
+      "instagram": "margitannephotography",
+      "website": "https://margitannephotography.com/",
+      "facebook": "https://www.facebook.com/margitannephotography/"
+    },
+    {
+      "name": "Sasha Lee's Studio",
+      "categories": ["photography"],
+      "label": "worked",
+      "blurb": "Portraits and wedding photography across Maine.",
+      "based": "Lewiston, ME",
+      "instagram": "sashaleesstudio",
+      "website": "https://sashalees.com",
+      "facebook": "https://www.facebook.com/SashaLeesIntimatePortraits/"
+    },
+    {
+      "name": "Studio 6 Photographic",
+      "categories": ["photography"],
+      "label": "worked",
+      "blurb": "Intimate weddings, elopements, and fine art photography.",
+      "based": "Mexico, ME",
+      "instagram": "studio6photographic",
+      "website": "https://www.thestudio6photography.com",
+      "facebook": "https://www.facebook.com/studio6photo/"
+    },
+    {
+      "name": "Kamryn Miller Photography",
+      "categories": ["photography"],
+      "label": "met",
+      "blurb": "Stay in the moment — she'll handle the rest. Documentary-first, presence over perfection.",
+      "based": "Central Maine",
+      "instagram": "kamrynmillerphotography",
+      "website": "https://kamrynmillerphotography.mypixieset.com",
+      "facebook": "https://www.facebook.com/KamrynMillerPhotography/"
+    },
+    {
+      "name": "Sunset Ridge Photography",
+      "categories": ["photography"],
+      "label": "met",
+      "blurb": "Film and digital wedding photography across New England.",
+      "based": "Portland, ME",
+      "instagram": "sunset_ridge_photography",
+      "website": "https://sunsetridgephoto.com/",
+      "facebook": "https://www.facebook.com/sunsetridgephotography/"
+    },
+    {
+      "name": "Jess Mangano",
+      "categories": ["photography"],
+      "label": "met",
+      "blurb": "Film and digital. Honest, sentimental portraiture that puts you and your people first.",
+      "based": "Scarborough, ME",
+      "instagram": "jessm.studio",
+      "website": "https://www.jessmangano.com/",
+      "facebook": "https://www.facebook.com/jess.ctphotographer"
+    },
+    {
+      "name": "Harry & Lyss",
+      "categories": ["video"],
+      "label": "met",
+      "blurb": "Wedding films, Super 8, and FPV drone footage.",
+      "based": "Central Maine",
+      "instagram": "harryandlyssmedia",
+      "website": "https://harryandlyss.com",
+      "facebook": "https://www.facebook.com/harryandlyss"
+    },
+    {
+      "name": "Cordy the Camcorder",
+      "categories": ["video"],
+      "label": "worked",
+      "blurb": "For couples who want video without hiring a full videographer.",
+      "based": "Portland, ME",
+      "instagram": "hellocordy",
+      "other": { "label": "Book", "url": "https://forms.gle/eMxQsqEMhFVMZfNh8" }
+    },
+    {
+      "name": "I Do Spas",
+      "categories": ["hair-makeup"],
+      "label": "heard",
+      "blurb": "On-location bridal hair and makeup team. Closest to the farm, serving all of Maine since 2008.",
+      "based": "Sidney, ME",
+      "instagram": "idospas",
+      "website": "https://www.idospas.com",
+      "facebook": "https://www.facebook.com/idospas/"
+    },
+    {
+      "name": "Radiant Bridal Artistry",
+      "categories": ["hair-makeup"],
+      "label": "heard",
+      "blurb": "Bridal hair and makeup team covering Portland, Bangor, and everywhere between.",
+      "based": "Cumberland, ME",
+      "instagram": "radiantbridalartistry",
+      "website": "https://www.radiantbridalartistry.com",
+      "facebook": "https://www.facebook.com/radiantbridalartistry/"
+    },
+    {
+      "name": "Diamonds & Curls",
+      "categories": ["hair-makeup"],
+      "label": "heard",
+      "blurb": "Luxury traveling hair and makeup out of southern Maine. WeddingWire Couples' Choice.",
+      "based": "Gray, ME",
+      "instagram": "diamondsand_curls",
+      "website": "https://dmndsandcurls.com/",
+      "facebook": "https://www.facebook.com/109826297310663"
+    },
+    {
+      "name": "Black Salt",
+      "categories": ["catering", "food-trucks"],
+      "label": "worked",
+      "blurb": {
+        "catering": "Full-service catering with a Southern and coastal Maine sensibility.",
+        "food-trucks": "Their fried chicken sandwich truck is as good as it sounds."
+      },
+      "based": "Southern Maine",
+      "instagram": "blacksalt.dining",
+      "website": "https://blacksaltmaine.com",
+      "facebook": "https://www.facebook.com/blacksaltmaine/"
+    },
+    {
+      "name": "Bird & Co.",
+      "categories": ["catering", "food-trucks"],
+      "label": "heard",
+      "blurb": {
+        "catering": "Tacos, BBQ, margaritas — full catering and bar service out of Portland.",
+        "food-trucks": "Taco truck, BBQ truck, and a full bar. One of the most talked-about names we hear."
+      },
+      "based": "Portland, ME",
+      "instagram": "thebirdandco",
+      "website": "https://thebirdandco.com/",
+      "facebook": "https://www.facebook.com/304739213576983"
+    },
+    {
+      "name": "Wicked Board Charcuterie",
+      "categories": ["catering"],
+      "label": "heard",
+      "blurb": "Charcuterie boards and grazing tables — great for cocktail hour.",
+      "based": "Hallowell, ME",
+      "instagram": "wicked_board_charcuterie",
+      "website": "https://wickedboard207.com/",
+      "facebook": "https://www.facebook.com/WickedBoardCharcuterie207/"
+    },
+    {
+      "name": "Mr. Tuna",
+      "categories": ["food-trucks"],
+      "label": "worked",
+      "blurb": "Mobile sushi bar. They fed us at our own wedding.",
+      "based": "Portland, ME",
+      "instagram": "mr.tuna_maine",
+      "facebook": "https://www.facebook.com/mr.tunamaine"
+    },
+    {
+      "name": "Cheese Louise",
+      "categories": ["food-trucks"],
+      "label": "heard",
+      "blurb": "Grilled cheese trucks with 400+ weddings under their belt. Great late-night option.",
+      "based": "Portland, ME",
+      "instagram": "eatcheeselouise",
+      "website": "https://www.eatcheeselouise.com",
+      "facebook": "https://www.facebook.com/eatcheeselouise/"
+    },
+    {
+      "name": "Ironclad Eats",
+      "categories": ["food-trucks"],
+      "label": "heard",
+      "blurb": "American-fusion taco truck with a heavy-metal edge.",
+      "based": "Raymond, ME",
+      "instagram": "ironcladeats",
+      "website": "https://www.ironcladeats.com/",
+      "facebook": "https://www.facebook.com/Ironcladeats"
+    },
+    {
+      "name": "Truckin' Pizza",
+      "categories": ["food-trucks"],
+      "label": "heard",
+      "blurb": "Wood-fired pizza truck with full wedding service.",
+      "based": "Arundel, ME",
+      "instagram": "truckinpizza",
+      "website": "https://www.truckinpizza.com",
+      "facebook": "https://www.facebook.com/truckinpizza/"
+    },
+    {
+      "name": "Kimi's Bar",
+      "categories": ["bar"],
+      "label": "met",
+      "blurb": "Cocktail bar service for off-site weddings. We really like them.",
+      "instagram": "kimis_bar",
+      "website": "https://www.kimis.bar",
+      "facebook": "https://www.facebook.com/kimisbar/"
+    },
+    {
+      "name": "Dram & Co. Mobile Bar",
+      "categories": ["bar"],
+      "label": "met",
+      "blurb": "Mobile bar service and bar equipment rentals out of Brunswick.",
+      "based": "Brunswick, ME",
+      "instagram": "dramcomobilebar",
+      "website": "https://www.dramcomobilebar.com/",
+      "facebook": "https://www.facebook.com/p/Dram-Co-61574661763738/"
+    },
+    {
+      "name": "Tandem Coffee & Bakery",
+      "categories": ["cakes"],
+      "label": "worked",
+      "blurb": "Best pies in Portland, in our opinion — ours came from here. A bakery, not a wedding vendor; order ahead and pick up.",
+      "based": "Portland, ME",
+      "instagram": "tandemcoffeeroasters",
+      "website": "https://tandemcoffee.com",
+      "facebook": "https://www.facebook.com/TandemCoffeeRoasters/"
+    },
+    {
+      "name": "Baked With Love",
+      "categories": ["cakes"],
+      "label": "heard",
+      "blurb": "Custom desserts and dessert tables — designed to match the look of your event.",
+      "based": "Casco, ME",
+      "instagram": "bakedwithloveforyou",
+      "website": "https://www.bakedwithlovedesserts.com/",
+      "facebook": "https://www.facebook.com/bakedwithloveforyou/"
+    },
+    {
+      "name": "Bear Brook Bakery",
+      "categories": ["cakes"],
+      "label": "heard",
+      "blurb": "Custom cakes baked in a Maine farmhouse. Modern, classic, and everything between.",
+      "based": "New Gloucester, ME",
+      "instagram": "bearbrookbakery",
+      "website": "https://www.bearbrookbakery.com",
+      "facebook": "https://www.facebook.com/bearbrookbakery/"
+    },
+    {
+      "name": "Fred's Fried Dough",
+      "categories": ["coffee"],
+      "label": "worked",
+      "blurb": "Fried dough with vegan and gluten-free options on request. We've eaten it. It's great.",
+      "based": "Portland, ME",
+      "instagram": "fredsfrieddough",
+      "facebook": "https://www.facebook.com/fredsfrieddough/"
+    },
+    {
+      "name": "Side By Side Coffee",
+      "categories": ["coffee"],
+      "label": "met",
+      "blurb": "Mobile coffee cart serving Tandem coffee. Pairs perfectly with their pies.",
+      "based": "Portland, ME",
+      "instagram": "sidebysidecoffeecart",
+      "website": "https://sidebysidecoffee.com",
+      "facebook": "https://www.facebook.com/people/Side-By-Side-Coffee/61591776466838/"
+    },
+    {
+      "name": "Eighty8 Donuts",
+      "categories": ["coffee"],
+      "label": "heard",
+      "blurb": "Bite-sized, made-to-order donuts. They have a truck.",
+      "based": "Portland, ME",
+      "instagram": "eighty8donuts",
+      "website": "https://www.eighty8donuts.com",
+      "facebook": "https://www.facebook.com/TheEighty8DonutCafe/"
+    },
+    {
+      "name": "First Time's the Charm",
+      "categories": ["florals"],
+      "label": "worked",
+      "blurb": "Full-service floral design across midcoast Maine. We can't say enough good things.",
+      "based": "Midcoast Maine",
+      "instagram": "1timesthecharm",
+      "facebook": "https://www.facebook.com/p/First-Times-the-Charm-61571529581748/",
+      "other": {
+        "label": "Inquire",
+        "url": "https://www.honeybook.com/widget/first_timesthe_charm_285056/cf_id/673d0a4fc3c0ad00258ac9de"
+      }
+    },
+    {
+      "name": "Electric Flora",
+      "categories": ["florals"],
+      "label": "heard",
+      "blurb": "Florists' Review 35 Under 35. Seasonal, foraged, and sustainably grown.",
+      "based": "Portland, ME",
+      "instagram": "electricflora",
+      "facebook": "https://www.facebook.com/electricflora/"
+    },
+    {
+      "name": "Ferris Farm Flowers",
+      "categories": ["florals"],
+      "subgroup": "diy",
+      "label": "heard",
+      "blurb": "Dahlias and seasonal flowers from a Maine farm.",
+      "based": "Buxton, ME",
+      "instagram": "ferrisfarmflowers",
+      "website": "https://www.ferrisfarmflowers.com",
+      "facebook": "https://www.facebook.com/ferrisfarmflowers/"
+    },
+    {
+      "name": "East of Eden Flower Farm",
+      "categories": ["florals"],
+      "subgroup": "diy",
+      "label": "heard",
+      "blurb": "Seasonal blooms from their Bowdoinham farmstand.",
+      "based": "Bowdoinham, ME",
+      "instagram": "eastofedenflowers",
+      "website": "https://www.eastofedenflowerfarm.com",
+      "facebook": "https://www.facebook.com/eastofedenflowerfarm/"
+    },
+    {
+      "name": "Portside Productions",
+      "categories": ["djs"],
+      "label": "heard",
+      "blurb": "Greg Young and Chris Bouchard. Planners rave about them both.",
+      "based": "Lisbon, ME",
+      "instagram": "portside_productions",
+      "website": "https://portsideproductions.com",
+      "facebook": "https://www.facebook.com/portsideproductions/"
+    },
+    {
+      "name": "Double Platinum Celebrations",
+      "categories": ["djs"],
+      "label": "heard",
+      "blurb": "About 25 DJs on their roster — couples choose who they want. Best availability in the region.",
+      "based": "Southern Maine",
+      "instagram": "doubleplatinumcelebrations",
+      "website": "https://www.maineplatinumdj.com",
+      "facebook": "https://www.facebook.com/doubleplatinumcelebrations"
+    },
+    {
+      "name": "Silver Arrow Band",
+      "categories": ["bands"],
+      "label": "heard",
+      "blurb": "3 to 14 pieces — scales to the budget and the room.",
+      "based": "Portland, ME",
+      "instagram": "silverarrowband",
+      "website": "https://www.silverarrowband.com/",
+      "facebook": "https://www.facebook.com/SilverArrowBand"
+    },
+    {
+      "name": "Champagne Casanova",
+      "categories": ["bands"],
+      "label": "heard",
+      "blurb": "5-piece band that also does acoustic cocktail hour, ceremony sound, and after-party DJ sets.",
+      "based": "Portland, ME",
+      "instagram": "champagnecasanovaband",
+      "website": "https://www.champagnecasanovaband.com/",
+      "facebook": "https://www.facebook.com/champagnecasanovaband/"
+    },
+    {
+      "name": "Holly Heist",
+      "categories": ["bands"],
+      "label": "heard",
+      "blurb": "New England cover and original act featuring Alex Roy of Sparks the Rescue.",
+      "based": "Portland, ME",
+      "instagram": "hollyheistband",
+      "website": "https://www.hollyheist.com",
+      "facebook": "https://www.facebook.com/hollyheist/"
+    },
+    {
+      "name": "The High Spirits",
+      "categories": ["bands"],
+      "label": "heard",
+      "blurb": "Husband and wife acoustic duo — ceremony and cocktail hour.",
+      "based": "Cape Elizabeth, ME",
+      "instagram": "thehighspiritsduo",
+      "website": "https://www.thehighspiritsduo.com",
+      "facebook": "https://www.facebook.com/TheHighSpiritsMaine"
+    },
+    {
+      "name": "Laura Paula Designs",
+      "categories": ["signage"],
+      "label": "worked",
+      "blurb": "Wedding signage and stationery across New England.",
+      "based": "New England",
+      "instagram": "laurapauladesigns",
+      "website": "https://www.laurapauladesigns.com"
+    },
+    {
+      "name": "Maine Shore Event Decor",
+      "categories": ["extras"],
+      "label": "worked",
+      "blurb": "Balloon installs, backdrops, photo booth, and custom stickers.",
+      "based": "Maine",
+      "instagram": "maineshoreeventdecor",
+      "website": "https://www.maineshoreeventdecor.com",
+      "facebook": "https://www.facebook.com/maineshoreeventdecor/"
+    },
+    {
+      "name": "Salt & Arbor",
+      "categories": ["rentals"],
+      "label": "worked",
+      "blurb": "Boutique rentals and styling — tables, chairs, and the details that tie a room together.",
+      "based": "Central Maine",
+      "instagram": "saltandarbor",
+      "website": "https://www.saltandarbor.com",
+      "facebook": "https://www.facebook.com/people/Salt-Arbor/61594291400979/"
+    },
+    {
+      "name": "Event Rent ME",
+      "categories": ["rentals"],
+      "label": "worked",
+      "blurb": "Tables, chairs, tents, and speakers. Books online — closest rental company to the farm.",
+      "based": "Winthrop, ME",
+      "instagram": "eventrentme",
+      "website": "https://www.eventrentme.com",
+      "facebook": "https://www.facebook.com/eventrentme/"
+    },
+    {
+      "name": "One Stop Event Rentals",
+      "categories": ["rentals"],
+      "label": "worked",
+      "blurb": "Restrooms, tents, and large-scale event rentals. Showroom by appointment.",
+      "based": "South Portland, ME",
+      "instagram": "onestopeventrentals",
+      "website": "https://www.onestopeventrentals.com",
+      "facebook": "https://www.facebook.com/onestopeventrentals/"
+    },
+    {
+      "name": "Country Coach Charters",
+      "categories": ["transportation"],
+      "label": "heard",
+      "blurb": "Vans for door-to-door guest loops, a vintage trolley, and a 1936 Buick for the couple. Running since 2005.",
+      "based": "Nobleboro, ME",
+      "website": "https://www.countrycoachcharters.com/",
+      "facebook": "https://www.facebook.com/Country-Coach-Charters-limousine-197866838248/"
+    },
+    {
+      "name": "First Student / First Charter",
+      "categories": ["transportation"],
+      "label": "heard",
+      "blurb": "School buses for the hotel-to-farm shuttle. Confirm pickup addresses and times directly with dispatch.",
+      "based": "Augusta, ME",
+      "website": "https://www.firstcharterbus.com",
+      "facebook": "https://www.facebook.com/FirstCharterBus"
+    }
+  ]
+}

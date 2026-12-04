@@ -1,0 +1,195 @@
+---
+title: "Vendors We Love"
+description: "The vendors we trust most for weddings at South Road Farm — planners, photographers, caterers, florists, and more."
+ogImage: /assets/images/og-default.webp
+permalink: /vendors-we-love/
+eleventyExcludeFromCollections: true
+---
+
+{% extends "layouts/base.html" %} {% block head %}
+<meta name="robots" content="noindex, nofollow" />
+<link rel="stylesheet" href="/css/vendors.css" />
+{% endblock %} {% block body %} {# ── Vendor card (single source of truth) ── #}
+{% macro vendorCard(vendor, cat, labels) %}
+<div class="vendor-card">
+  <div class="vendor-card-top">
+    <p class="vendor-card-name">{{ vendor.name }}</p>
+    <span class="vendor-card-label vendor-card-label--{{ vendor.label }}">
+      {{ labels[vendor.label] }}
+    </span>
+  </div>
+  <p class="vendor-card-blurb">{{ vendor.blurb[cat.id] or vendor.blurb }}</p>
+  {% if vendor.based %}
+  <p class="vendor-card-based">{{ vendor.based }}</p>
+  {% endif %}
+  <div class="vendor-card-links">
+    {% if vendor.instagram %}
+    <a
+      href="https://www.instagram.com/{{ vendor.instagram }}/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="{{ vendor.name }} on Instagram"
+      class="vendor-card-link"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+        />
+      </svg>
+    </a>
+    {% endif %} {% if vendor.website %}
+    <a
+      href="{{ vendor.website }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="{{ vendor.name }} website"
+      class="vendor-card-link"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"
+        />
+      </svg>
+    </a>
+    {% endif %} {% if vendor.facebook %}
+    <a
+      href="{{ vendor.facebook }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="{{ vendor.name }} on Facebook"
+      class="vendor-card-link"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+        />
+      </svg>
+    </a>
+    {% endif %} {% if vendor.other %}
+    <a
+      href="{{ vendor.other.url }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="{{ vendor.other.label }}"
+      class="vendor-card-link vendor-card-link--labeled"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"
+        />
+      </svg>
+      <span>{{ vendor.other.label }}</span>
+    </a>
+    {% endif %}
+  </div>
+</div>
+{% endmacro %}
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <p class="section-eyebrow">South Road Farm</p>
+  <h1>Vendors We Love</h1>
+  <p class="page-header-intro">
+    These are the people we'd call. Some have worked weddings here, some we know
+    personally, and a few come so well recommended we'd be silly to leave them
+    off. It's a short list on purpose.
+  </p>
+</section>
+
+<section class="vendors-body">
+  <!-- ANCHOR NAV -->
+  <div class="vendors-nav">
+    {% for item in vendors.nav %}
+    <a href="#{{ item.id }}" class="vendors-nav-link">{{ item.label }}</a>
+    {% endfor %}
+  </div>
+
+  <!-- LABEL KEY -->
+  <div class="vendors-key">
+    <p class="vendors-key-heading">What the labels mean</p>
+    <ul class="vendors-key-list">
+      <li>
+        <span class="vendor-card-label vendor-card-label--worked">
+          {{ vendors.labels.worked }}
+        </span>
+        — we've seen their work here firsthand
+      </li>
+      <li>
+        <span class="vendor-card-label vendor-card-label--met">
+          {{ vendors.labels.met }}
+        </span>
+        — personally vetted, we'd hire them ourselves
+      </li>
+      <li>
+        <span class="vendor-card-label vendor-card-label--heard">
+          {{ vendors.labels.heard }}
+        </span>
+        — trusted by people whose taste we trust
+      </li>
+    </ul>
+  </div>
+
+  <!-- CATEGORY SECTIONS -->
+  {% for cat in vendors.categories %}
+  <div class="vendors-section" id="{{ cat.id }}">
+    <h2 class="section-eyebrow">{{ cat.name }}</h2>
+    {% if cat.intro %}
+    <p class="vendors-section-intro">{{ cat.intro | safe }}</p>
+    {% endif %}
+
+    <div class="vendors-cards">
+      {% for vendor in vendors.vendors %} {% if cat.id in vendor.categories and
+      not vendor.subgroup %} {{ vendorCard(vendor, cat, vendors.labels) }} {%
+      endif %} {% endfor %}
+    </div>
+
+    {% if cat.id == "florals" %}
+    <div class="vendors-subgroup">
+      <p class="vendors-subgroup-heading">Doing your own flowers?</p>
+      <p class="vendors-subgroup-intro">These farms grow them.</p>
+      <div class="vendors-cards">
+        {% for vendor in vendors.vendors %} {% if "florals" in vendor.categories
+        and vendor.subgroup == "diy" %} {{ vendorCard(vendor, cat,
+        vendors.labels) }} {% endif %} {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+
+  <!-- FOOTER NOTE -->
+  <p class="vendors-footer-note">
+    Nobody pays to be on this list. Last updated {{ vendors.updated }}.
+  </p>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <p class="section-eyebrow">Your Wedding</p>
+  <h2>Ready to plan?</h2>
+  <p>
+    Reach out and we'll walk through vendors, logistics, and availability
+    together.
+  </p>
+  <div>
+    <a href="/contact/" class="btn-dark">Get in Touch</a>
+    <a href="/pricing/" class="btn-outline">See Pricing</a>
+  </div>
+</section>
+{% endblock %}
