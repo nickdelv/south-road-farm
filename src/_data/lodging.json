@@ -1,0 +1,172 @@
+{
+  "nav": [
+    { "id": "farmhouse", "label": "The Farmhouse" },
+    { "id": "nearby", "label": "Nearby Rentals" },
+    { "id": "hotels", "label": "Hotels" },
+    { "id": "transport", "label": "Getting Around" }
+  ],
+  "airbnbs": {
+    "echoLake": {
+      "label": "Echo Lake",
+      "driveTime": "5–10 min",
+      "listings": [
+        {
+          "id": "43484673",
+          "name": "Spacious Airy Modern Lakehouse",
+          "sleeps": 6,
+          "bedrooms": 3
+        },
+        {
+          "id": "1762433481296183959",
+          "name": "Adjacent Camps on Echo Lake",
+          "sleeps": 16,
+          "bedrooms": 5
+        },
+        {
+          "id": "1739910017750202997",
+          "name": "Echo Lake Retreat: Dock, Kayaks & Sunset Views",
+          "sleeps": 12,
+          "bedrooms": 4
+        },
+        {
+          "id": "1701615599981535118",
+          "name": "Quaint & Rustic 2-Bedroom Camp",
+          "sleeps": 8,
+          "bedrooms": 2
+        }
+      ]
+    },
+    "wayne": {
+      "label": "Androscoggin Lake",
+      "driveTime": "~10 min",
+      "listings": [
+        {
+          "id": "1619866166380267071",
+          "name": "Fall Leaves, Lake Breeze, Cabin Built to Please",
+          "sleeps": 13,
+          "bedrooms": 6
+        },
+        {
+          "id": "1352297328445630260",
+          "name": "Charming, Peaceful and Private",
+          "sleeps": 10,
+          "bedrooms": 5
+        },
+        {
+          "id": "52238570",
+          "name": "Lakefront Cottage with Beach Access and Grill",
+          "sleeps": 8,
+          "bedrooms": 2
+        },
+        {
+          "id": "1237756015371903332",
+          "name": "Your Trail's End in Maine",
+          "sleeps": 6,
+          "bedrooms": 3
+        }
+      ]
+    },
+    "wider": {
+      "label": "Other Nearby Lakes & Countryside",
+      "driveTime": "5–15 min",
+      "listings": [
+        {
+          "id": "780466455249941194",
+          "name": "Golden Pine Farm",
+          "sleeps": 12,
+          "bedrooms": 4
+        },
+        {
+          "id": "45461658",
+          "name": "Modern Lakefront Log Cabin with Sunset Views",
+          "sleeps": 8,
+          "bedrooms": 3
+        },
+        {
+          "id": "1825629563664843792",
+          "name": "Architect-Designed Lake House on Parker Pond",
+          "sleeps": 7,
+          "bedrooms": 3
+        }
+      ]
+    }
+  },
+  "inns": [
+    {
+      "name": "Iron Fence Inn",
+      "location": "Readfield",
+      "driveTime": "12 min",
+      "sleeps": 8,
+      "bedrooms": 4,
+      "rooms": 4,
+      "description": "Restored 1867 home with four rooms, each with private bath. Walking distance to Readfield Market and the Weathervane Restaurant.",
+      "phone": "(207) 446-7535",
+      "url": "https://www.airbnb.com/users/profile/1463071929723371512",
+      "ring": "nearby"
+    },
+    {
+      "name": "Seven Lakes Inn",
+      "location": "Belgrade",
+      "driveTime": "32 min",
+      "rooms": 4,
+      "description": "Boutique lakefront inn on Long Pond. Four suites with ensuite baths, also available as a whole-home rental sleeping 8.",
+      "phone": "(207) 200-6843",
+      "url": "https://sevenlakesinn.com",
+      "ring": "hotels"
+    },
+    {
+      "name": "Maple Hill Farm Inn",
+      "location": "Hallowell",
+      "driveTime": "30 min",
+      "rooms": 8,
+      "description": "Bed and breakfast on a 50-acre working farm. Eight guest rooms with full breakfast, hot tub, and sauna.",
+      "phone": "(207) 622-2708",
+      "url": "https://www.maplebb.com",
+      "ring": "hotels"
+    }
+  ],
+  "hotels": [
+    {
+      "name": "Hampton Inn Augusta",
+      "address": "388 Western Ave, Augusta",
+      "phone": "(207) 622-4077",
+      "note": "Hilton · free hot breakfast · indoor pool",
+      "url": "https://www.hilton.com/en/hotels/lewaghx-hampton-augusta/"
+    },
+    {
+      "name": "Homewood Suites by Hilton",
+      "address": "377 Western Ave, Augusta",
+      "phone": "(207) 480-2050",
+      "note": "All-suite with full kitchens · free breakfast · indoor pool",
+      "url": "https://www.hilton.com/en/hotels/augwehw-homewood-suites-augusta/"
+    },
+    {
+      "name": "Senator Inn & Spa",
+      "address": "284 Western Ave, Augusta",
+      "phone": "(207) 622-8800",
+      "note": "Full-service spa · restaurant · 125 rooms",
+      "url": "https://www.senatorinn.com"
+    },
+    {
+      "name": "Best Western Plus",
+      "address": "110 Community Dr, Augusta",
+      "phone": "(207) 622-4751",
+      "note": "Free breakfast · on-site restaurant",
+      "url": "https://www.bestwestern.com/en_US/book/hotels-in-augusta/best-western-plus-augusta-civic-center-inn/propertyCode.20023.html"
+    },
+    {
+      "name": "Comfort Inn Augusta",
+      "address": "281 Civic Center Dr, Augusta",
+      "phone": "(207) 623-1000",
+      "note": "Free breakfast · indoor pool · hot tub",
+      "url": "https://www.choicehotels.com/maine/augusta/comfort-inn-hotels/me017"
+    },
+    {
+      "name": "Fairfield Inn & Suites",
+      "address": "14 Anthony Ave, Augusta",
+      "phone": "(207) 623-2200",
+      "note": "Marriott · free breakfast · indoor pool",
+      "url": "https://www.marriott.com/en-us/hotels/augfi-fairfield-inn-and-suites-augusta/overview/"
+    }
+  ]
+}

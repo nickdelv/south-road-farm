@@ -1,0 +1,457 @@
+/* ── Lodging body ── */
+.lodging-body {
+  background: var(--cream);
+  padding: 0 var(--pad-x-wide);
+}
+
+/* ── Section nav (mirrors .gallery-nav) ── */
+.lodging-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding: 40px 0 32px;
+  border-bottom: 1px solid rgba(var(--forest-ui-rgb), 0.08);
+}
+.lodging-nav-link {
+  font-family: "Jost", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone);
+  text-decoration: none;
+}
+.lodging-nav-link:hover {
+  color: var(--amber);
+}
+
+/* ── Sections ── */
+.lodging-section {
+  padding-top: 72px;
+  padding-bottom: 72px;
+  scroll-margin-top: 80px;
+}
+.lodging-section + .lodging-section {
+  margin-top: 24px;
+  border-top: 1px solid rgba(var(--forest-ui-rgb), 0.08);
+}
+.lodging-section-heading {
+  font-family: "Crimson Text", serif;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--forest);
+  margin: 0 0 8px;
+}
+.lodging-section-intro {
+  font-family: "Jost", sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--stone);
+  max-width: 640px;
+  margin-bottom: 40px;
+}
+.lodging-section-intro a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── Ring labels (On-Site, 5–15 min, Under 30 min) ── */
+.lodging-ring-label {
+  font-family: "Jost", sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--stone);
+  margin: 0 0 12px;
+}
+.lodging-farmhouse-text .lodging-ring-label {
+  line-height: 1.2;
+}
+.lodging-hotels-section .lodging-ring-label {
+  color: rgba(var(--cream-rgb), 0.6);
+}
+
+/* ── Farmhouse (two-col, mirrors .wknd-row) ── */
+.lodging-farmhouse {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 520px;
+  background: var(--cream);
+  scroll-margin-top: 80px;
+}
+.lodging-farmhouse-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--pad-v-sm) var(--pad-x-wide);
+}
+.lodging-farmhouse-text h2 {
+  font-family: "Crimson Text", serif;
+  font-size: clamp(32px, 3vw, 48px);
+  font-weight: 400;
+  color: var(--forest);
+  line-height: 1.15;
+  margin: 0 0 24px;
+}
+.lodging-farmhouse-text p {
+  font-family: "Jost", sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--stone);
+  max-width: 400px;
+}
+.lodging-farmhouse-text p + p {
+  margin-top: 16px;
+}
+.lodging-farmhouse-details {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+}
+.lodging-farmhouse-details li {
+  font-family: "Jost", sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--stone);
+  padding-left: 16px;
+  position: relative;
+}
+.lodging-farmhouse-details li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: var(--amber);
+}
+.lodging-farmhouse-img {
+  overflow: hidden;
+  position: relative;
+}
+.lodging-farmhouse-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Subsection (Echo Lake, Wayne, etc.) ── */
+.lodging-subsection {
+  margin-top: 48px;
+}
+.lodging-subsection:first-of-type {
+  margin-top: 0;
+}
+.lodging-subsection-heading {
+  font-family: "Jost", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 8px;
+}
+.lodging-subsection-drive {
+  font-family: "Jost", sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--stone);
+  margin-bottom: 24px;
+}
+
+/* ── Listing cards (Airbnbs + inns) ── */
+.lodging-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.lodging-card {
+  background: var(--white);
+  border: 1px solid rgba(var(--forest-ui-rgb), 0.08);
+  border-top: 3px solid var(--amber);
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+}
+.lodging-card-name {
+  font-family: "Crimson Text", serif;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 400;
+  color: var(--forest);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.lodging-card-meta {
+  font-family: "Jost", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--stone);
+  margin-bottom: 12px;
+}
+.lodging-card-description {
+  font-family: "Jost", sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--stone);
+  margin-bottom: 16px;
+  flex: 1;
+}
+.lodging-card-link {
+  font-family: "Jost", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--amber);
+  text-decoration: none;
+  display: inline-block;
+}
+.lodging-card-link:hover {
+  color: var(--forest);
+}
+
+/* ── Hotels section (dark bg) ── */
+.lodging-hotels-section {
+  background: var(--forest);
+  padding: var(--pad-v) var(--pad-x-wide);
+  scroll-margin-top: 80px;
+}
+.lodging-hotels-section .lodging-section-heading {
+  color: var(--white);
+}
+.lodging-hotels-section .lodging-section-intro {
+  color: rgba(var(--cream-rgb), 0.6);
+}
+
+/* Hotel list (mirrors .pricing-guide-items) */
+.lodging-hotels {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 40px;
+  max-width: 700px;
+}
+.lodging-hotel {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(var(--cream-rgb), 0.1);
+}
+.lodging-hotel:first-child {
+  border-top: 1px solid rgba(var(--cream-rgb), 0.1);
+}
+.lodging-hotel-name {
+  font-family: "Jost", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+a.lodging-hotel-name {
+  display: block;
+  text-decoration: none;
+}
+a.lodging-hotel-name:hover {
+  color: var(--amber);
+}
+.lodging-hotel-detail {
+  font-family: "Jost", sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(var(--cream-rgb), 0.5);
+}
+.lodging-hotel-note {
+  font-family: "Jost", sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(var(--cream-rgb), 0.4);
+  margin-top: 2px;
+}
+.lodging-block-note {
+  font-family: "Jost", sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: rgba(var(--cream-rgb), 0.6);
+  max-width: 640px;
+  margin-bottom: 48px;
+}
+.lodging-block-note strong {
+  font-weight: 500;
+  color: var(--white);
+}
+
+/* Boutique alternatives (within dark section) */
+.lodging-boutique-heading {
+  font-family: "Jost", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 24px;
+}
+.lodging-boutique-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.lodging-boutique-card {
+  background: rgba(var(--cream-rgb), 0.05);
+  border: 1px solid rgba(var(--cream-rgb), 0.1);
+  border-top: 3px solid var(--amber);
+  padding: 28px 32px;
+}
+.lodging-boutique-card .lodging-card-name {
+  color: var(--white);
+}
+.lodging-boutique-card .lodging-card-meta {
+  color: rgba(var(--cream-rgb), 0.5);
+}
+.lodging-boutique-card .lodging-card-description {
+  color: rgba(var(--cream-rgb), 0.5);
+}
+.lodging-boutique-card .lodging-card-link:hover {
+  color: var(--cream);
+}
+
+/* ── Transport section ── */
+.lodging-transport {
+  background: var(--cream);
+  padding: var(--pad-v) var(--pad-x-wide);
+  scroll-margin-top: 80px;
+}
+
+/* Threshold tiers (mirrors .pricing-steps) */
+.lodging-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  margin-bottom: 48px;
+}
+.lodging-tier-number {
+  font-family: "Jost", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 12px;
+}
+.lodging-tier h3 {
+  font-family: "Crimson Text", serif;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 400;
+  color: var(--forest);
+  margin-bottom: 8px;
+}
+.lodging-tier p {
+  font-family: "Jost", sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--stone);
+}
+.lodging-transport-note {
+  font-family: "Jost", sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--stone);
+  max-width: 640px;
+  margin-top: 24px;
+}
+.lodging-transport-note + .lodging-transport-note {
+  margin-top: 16px;
+}
+.lodging-transport-note strong {
+  font-weight: 500;
+  color: var(--forest);
+}
+
+/* ── Recommendation (two-col, cream-warm bg) ── */
+.lodging-rec {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 480px;
+}
+.lodging-rec-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--pad-v-sm) var(--pad-x-wide);
+  background: var(--cream-warm);
+}
+.lodging-rec-text h2 {
+  font-family: "Crimson Text", serif;
+  font-size: clamp(32px, 3vw, 48px);
+  font-weight: 400;
+  color: var(--forest);
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+.lodging-rec-text p {
+  font-family: "Jost", sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--stone);
+  max-width: 400px;
+}
+.lodging-rec-text p + p {
+  margin-top: 16px;
+}
+.lodging-rec-img {
+  overflow: hidden;
+  position: relative;
+}
+.lodging-rec-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .lodging-farmhouse {
+    grid-template-columns: 1fr;
+  }
+  .lodging-farmhouse-img {
+    height: 420px;
+  }
+  .lodging-farmhouse-text {
+    padding: 64px var(--pad-x);
+  }
+  .lodging-cards {
+    grid-template-columns: 1fr;
+  }
+  .lodging-boutique-cards {
+    grid-template-columns: 1fr;
+  }
+  .lodging-tiers {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .lodging-rec {
+    grid-template-columns: 1fr;
+  }
+  .lodging-rec-img {
+    height: 400px;
+  }
+  .lodging-rec-text {
+    padding: 64px var(--pad-x);
+  }
+}
+
+@media (max-width: 599px) {
+  .lodging-tiers {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

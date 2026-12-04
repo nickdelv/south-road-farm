@@ -1,0 +1,354 @@
+---
+title: Guest Lodging
+description: Where your guests stay — from the on-site farmhouse to lakeside cabins minutes away and hotels under 30 minutes from the farm.
+ogImage: /assets/images/og-default.webp
+---
+
+{% extends "layouts/base.html" %} {% block head %}
+<link rel="stylesheet" href="/css/lodging.css" />
+{% endblock %} {% block body %}
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <p class="section-eyebrow">Guest Lodging</p>
+  <h1>Where Everyone Stays</h1>
+  <p class="page-header-intro">
+    South Road Farm sits in the Belgrade Lakes region of central Maine — lake
+    country. Your closest people stay with you at the farmhouse. Everyone else
+    is minutes away, in lakeside cabins or hotels in Augusta.
+  </p>
+</section>
+
+<!-- ANCHOR NAV -->
+<section class="lodging-body">
+  <div class="lodging-nav">
+    {% for item in lodging.nav %}
+    <a href="#{{ item.id }}" class="lodging-nav-link">{{ item.label }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- THE FARMHOUSE -->
+<div class="lodging-farmhouse" id="farmhouse">
+  <div class="lodging-farmhouse-text">
+    <p class="lodging-ring-label">On-Site</p>
+    <h2>The Farmhouse</h2>
+    <p>
+      Built in 1793 and restored over the past several years. Included with
+      every weekend — yours from Friday through Sunday. This is where you and
+      your closest people stay.
+    </p>
+    <ul class="lodging-farmhouse-details">
+      <li>4 bedrooms, 2.5 bathrooms, sleeps 10</li>
+      <li>Full kitchen, linens and towels provided</li>
+      <li>Heated, with window AC in summer</li>
+      <li>Yours from Friday noon through Sunday noon</li>
+    </ul>
+  </div>
+  <div class="lodging-farmhouse-img">
+    <img
+      src="/assets/images/south-road-farm-2026-77.webp"
+      alt="Morning light in the farmhouse kitchen"
+      width="1600"
+      height="1067"
+      loading="lazy"
+    />
+  </div>
+</div>
+
+<!-- NEARBY RENTALS -->
+<section class="lodging-body">
+  <div class="lodging-section" id="nearby">
+    <p class="lodging-ring-label">5–15 minutes from the farm</p>
+    <h2 class="lodging-section-heading">Nearby Rentals</h2>
+    <p class="lodging-section-intro">
+      There are dozens of lakeside cabins, cottages, and whole-house rentals
+      within 15 minutes of the farm — on Echo Lake, Androscoggin Lake, Parker
+      Pond, and the surrounding countryside. Here are a few we like. For the
+      full inventory, search
+      <a
+        href="https://www.airbnb.com/s/Fayette--ME--United-States/homes"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Airbnb
+      </a>
+      or
+      <a
+        href="https://www.vrbo.com/search?destination=Fayette%2C+ME"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        VRBO
+      </a>
+      around Fayette and Wayne, Maine.
+    </p>
+
+    <!-- Echo Lake -->
+    <div class="lodging-subsection">
+      <p class="lodging-subsection-heading">
+        {{ lodging.airbnbs.echoLake.label }}
+      </p>
+      <p class="lodging-subsection-drive">
+        {{ lodging.airbnbs.echoLake.driveTime }}
+      </p>
+      <div class="lodging-cards">
+        {% for listing in lodging.airbnbs.echoLake.listings %}
+        <div class="lodging-card">
+          <p class="lodging-card-name">{{ listing.name }}</p>
+          <p class="lodging-card-meta">
+            Sleeps {{ listing.sleeps }} · {{ listing.bedrooms }} bedrooms
+          </p>
+          <a
+            href="https://www.airbnb.com/rooms/{{ listing.id }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="lodging-card-link"
+          >
+            View on Airbnb →
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Androscoggin Lake -->
+    <div class="lodging-subsection">
+      <p class="lodging-subsection-heading">
+        {{ lodging.airbnbs.wayne.label }}
+      </p>
+      <p class="lodging-subsection-drive">
+        {{ lodging.airbnbs.wayne.driveTime }}
+      </p>
+      <div class="lodging-cards">
+        {% for listing in lodging.airbnbs.wayne.listings %}
+        <div class="lodging-card">
+          <p class="lodging-card-name">{{ listing.name }}</p>
+          <p class="lodging-card-meta">
+            Sleeps {{ listing.sleeps }} · {{ listing.bedrooms }} bedrooms
+          </p>
+          <a
+            href="https://www.airbnb.com/rooms/{{ listing.id }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="lodging-card-link"
+          >
+            View on Airbnb →
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Other Nearby -->
+    <div class="lodging-subsection">
+      <p class="lodging-subsection-heading">
+        {{ lodging.airbnbs.wider.label }}
+      </p>
+      <p class="lodging-subsection-drive">
+        {{ lodging.airbnbs.wider.driveTime }}
+      </p>
+      <div class="lodging-cards">
+        {% for listing in lodging.airbnbs.wider.listings %}
+        <div class="lodging-card">
+          <p class="lodging-card-name">{{ listing.name }}</p>
+          <p class="lodging-card-meta">
+            Sleeps {{ listing.sleeps }} · {{ listing.bedrooms }} bedrooms
+          </p>
+          <a
+            href="https://www.airbnb.com/rooms/{{ listing.id }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="lodging-card-link"
+          >
+            View on Airbnb →
+          </a>
+        </div>
+        {% endfor %} {% for inn in lodging.inns %} {% if inn.ring == "nearby" %}
+        <div class="lodging-card">
+          <p class="lodging-card-name">{{ inn.name }}</p>
+          <p class="lodging-card-meta">
+            Sleeps {{ inn.sleeps }} · {{ inn.bedrooms }} bedrooms
+          </p>
+          <a
+            href="{{ inn.url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="lodging-card-link"
+          >
+            View on Airbnb →
+          </a>
+        </div>
+        {% endif %} {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOTELS -->
+<section class="lodging-hotels-section" id="hotels">
+  <p class="lodging-ring-label">Under 30 minutes</p>
+  <h2 class="lodging-section-heading">Hotels</h2>
+  <p class="lodging-section-intro">
+    Augusta sits about 25 minutes south on Route 17, with a cluster of hotels
+    just off I-95 Exit 109. All offer group booking, and most include free
+    breakfast and a pool.
+  </p>
+
+  <ul class="lodging-hotels">
+    {% for hotel in lodging.hotels %}
+    <li class="lodging-hotel">
+      {% if hotel.url %}
+      <a
+        href="{{ hotel.url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="lodging-hotel-name"
+      >
+        {{ hotel.name }}
+      </a>
+      {% else %}
+      <p class="lodging-hotel-name">{{ hotel.name }}</p>
+      {% endif %}
+      <p class="lodging-hotel-detail">
+        {{ hotel.address }} · {{ hotel.phone }}
+      </p>
+      <p class="lodging-hotel-note">{{ hotel.note }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <p class="lodging-block-note">
+    <strong>Room blocks:</strong>
+    We can point you to a hotel for a courtesy room block — a set of rooms held
+    at a group rate with no penalty if some go unbooked. Hampton Inn and
+    Homewood Suites sit a few doors apart on Western Ave, which makes a single
+    shuttle pickup easy.
+  </p>
+
+  <!-- Boutique alternatives -->
+  <p class="lodging-boutique-heading">Boutique alternatives</p>
+  <div class="lodging-boutique-cards">
+    {% for inn in lodging.inns %} {% if inn.ring == "hotels" %}
+    <div class="lodging-boutique-card">
+      <p class="lodging-card-name">{{ inn.name }}</p>
+      <p class="lodging-card-meta">
+        {{ inn.location }} · {{ inn.driveTime }} · {{ inn.rooms }} rooms
+      </p>
+      <p class="lodging-card-description">{{ inn.description }}</p>
+      {% if inn.url %}
+      <a
+        href="{{ inn.url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="lodging-card-link"
+      >
+        Visit website →
+      </a>
+      {% else %}
+      <a
+        href="tel:{{ inn.phone | replace('(', '') | replace(') ', '-') }}"
+        class="lodging-card-link"
+      >
+        {{ inn.phone }} →
+      </a>
+      {% endif %}
+    </div>
+    {% endif %} {% endfor %}
+  </div>
+</section>
+
+<!-- GETTING AROUND -->
+<section class="lodging-transport" id="transport">
+  <p class="section-eyebrow">Transportation</p>
+  <h2 class="lodging-section-heading">Getting around</h2>
+  <p class="lodging-section-intro">
+    How much transportation you need depends on how many guests you have. Here's
+    how it typically breaks down.
+  </p>
+
+  <div class="lodging-tiers">
+    <div class="lodging-tier">
+      <p class="lodging-tier-number">Under ~75 guests</p>
+      <h3>Self-driving works</h3>
+      <p>
+        On-site parking handles about 50 vehicles. At this scale, most guests
+        are close enough to arrange their own rides — but a shuttle or van loop
+        is still a nice option.
+      </p>
+    </div>
+    <div class="lodging-tier">
+      <p class="lodging-tier-number">75–100 guests</p>
+      <h3>Consider a van loop</h3>
+      <p>
+        A 15-passenger van running a loop between the lake camps and the farm
+        keeps things easy. Nearby guests can still drive, but a van gives
+        everyone the option.
+      </p>
+    </div>
+    <div class="lodging-tier">
+      <p class="lodging-tier-number">Over ~100 guests</p>
+      <h3>Shuttle required</h3>
+      <p>
+        The lot holds about 50 vehicles, so at this scale organized
+        transportation is required — a shuttle or van loop between the lodging
+        clusters and the farm. Your planner schedules the pickups and returns.
+      </p>
+    </div>
+  </div>
+
+  <p class="lodging-transport-note">
+    <strong>The farm doesn't run vehicles</strong>
+    — your planner or coordinator owns the transportation schedule. We're happy
+    to share shuttle companies we've seen work well in this area.
+  </p>
+  <p class="lodging-transport-note">
+    <strong>A note on rideshare:</strong>
+    Uber and Lyft are unreliable in rural central Maine. Don't count on them for
+    end-of-night transportation — a dedicated shuttle or van is the way to go.
+  </p>
+</section>
+
+<!-- RECOMMENDATION -->
+<div class="lodging-rec">
+  <div class="lodging-rec-text">
+    <h2>What we tell most couples</h2>
+    <p>
+      There are enough lakeside cabins and cottages within 15 minutes of the
+      farm to house most wedding guest lists — and that's an experience worth
+      having. Your closest people stay at the farmhouse. Everyone else books a
+      cabin on one of the nearby lakes: Echo Lake, Androscoggin, Parker Pond. It
+      turns a Saturday wedding into a full weekend in lake country.
+    </p>
+    <p>
+      For larger guest lists, a shuttle loop between the lake clusters and the
+      farm keeps things simple — your planner schedules the pickups. Hotels in
+      Augusta are always there as a straightforward option, especially for
+      guests who prefer it, but the cabins are what make this place feel
+      different.
+    </p>
+  </div>
+  <div class="lodging-rec-img">
+    <img
+      src="/assets/images/south-road-farm-2026-11.webp"
+      alt="The farmhouse at South Road Farm with its covered porch"
+      width="1600"
+      height="1067"
+      loading="lazy"
+    />
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta">
+  <p class="section-eyebrow">Let's Talk</p>
+  <h2>Have questions about lodging?</h2>
+  <p>
+    Guest logistics are one of the first things we walk through with couples.
+    Reach out and we'll help you think it through.
+  </p>
+  <div>
+    <a href="/contact/" class="btn-dark">Get in Touch</a>
+    <a href="/faq/" class="btn-outline">Browse the FAQ</a>
+  </div>
+</section>
+{% endblock %}
