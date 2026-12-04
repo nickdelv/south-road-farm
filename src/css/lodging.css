@@ -246,12 +246,8 @@
   color: var(--white);
   margin-bottom: 4px;
 }
-a.lodging-hotel-name {
-  display: block;
-  text-decoration: none;
-}
-a.lodging-hotel-name:hover {
-  color: var(--amber);
+.lodging-hotel .lodging-card-link {
+  margin-top: 8px;
 }
 .lodging-hotel-detail {
   font-family: "Jost", sans-serif;

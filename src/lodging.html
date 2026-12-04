@@ -197,18 +197,19 @@ ogImage: /assets/images/og-default.webp
   <ul class="lodging-hotels">
     {% for hotel in lodging.hotels %}
     <li class="lodging-hotel">
-      <a
-        href="{{ hotel.url }}"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="lodging-hotel-name"
-      >
-        {{ hotel.name }}
-      </a>
+      <p class="lodging-hotel-name">{{ hotel.name }}</p>
       <p class="lodging-hotel-detail">
         {{ hotel.address }} · {{ hotel.phone }}
       </p>
       <p class="lodging-hotel-note">{{ hotel.note }}</p>
+      <a
+        href="{{ hotel.url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="lodging-card-link"
+      >
+        View website →
+      </a>
     </li>
     {% endfor %}
   </ul>
