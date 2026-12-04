@@ -37,11 +37,11 @@
 }
 .lodging-section-heading {
   font-family: "Crimson Text", serif;
-  font-size: clamp(28px, 3vw, 40px);
+  font-size: clamp(32px, 3vw, 48px);
   font-weight: 400;
   line-height: 1.1;
   color: var(--forest);
-  margin: 0 0 8px;
+  margin: 12px 0 24px;
 }
 .lodging-section-intro {
   font-family: "Jost", sans-serif;
@@ -58,22 +58,18 @@
   text-underline-offset: 3px;
 }
 
-/* ── Ring labels (On-Site, 5–15 min, Under 30 min) ── */
-.lodging-ring-label {
-  font-family: "Jost", sans-serif;
+/* ── Section eyebrow overrides ── */
+.lodging-section .section-eyebrow,
+.lodging-hotels-section .section-eyebrow,
+.lodging-transport .section-eyebrow {
   font-size: 16px;
   font-weight: 300;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  line-height: 1.2;
+  line-height: 1.9;
   color: var(--stone);
-  margin: 0 0 12px;
 }
-.lodging-farmhouse-text .lodging-ring-label {
-  line-height: 1.2;
-}
-.lodging-hotels-section .lodging-ring-label {
-  color: rgba(var(--cream-rgb), 0.6);
+.lodging-hotels-section .section-eyebrow,
+.lodging-transport .section-eyebrow {
+  color: var(--amber);
 }
 
 /* ── Farmhouse (two-col, mirrors .wknd-row) ── */
@@ -96,7 +92,7 @@
   font-weight: 400;
   color: var(--forest);
   line-height: 1.15;
-  margin: 0 0 24px;
+  margin: 12px 0 24px;
 }
 .lodging-farmhouse-text p {
   font-family: "Jost", sans-serif;
@@ -240,7 +236,7 @@
   padding: 16px 0;
   border-bottom: 1px solid rgba(var(--cream-rgb), 0.1);
 }
-.lodging-hotel:first-child {
+.lodging-hotel:first-of-type {
   border-top: 1px solid rgba(var(--cream-rgb), 0.1);
 }
 .lodging-hotel-name {

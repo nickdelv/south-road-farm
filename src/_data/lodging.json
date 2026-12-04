@@ -94,13 +94,8 @@
   "inns": [
     {
       "name": "Iron Fence Inn",
-      "location": "Readfield",
-      "driveTime": "12 min",
       "sleeps": 8,
       "bedrooms": 4,
-      "rooms": 4,
-      "description": "Restored 1867 home with four rooms, each with private bath. Walking distance to Readfield Market and the Weathervane Restaurant.",
-      "phone": "(207) 446-7535",
       "url": "https://www.airbnb.com/users/profile/1463071929723371512",
       "ring": "nearby"
     },

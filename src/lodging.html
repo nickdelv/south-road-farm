@@ -30,7 +30,7 @@ ogImage: /assets/images/og-default.webp
 <!-- THE FARMHOUSE -->
 <div class="lodging-farmhouse" id="farmhouse">
   <div class="lodging-farmhouse-text">
-    <p class="lodging-ring-label">On-Site</p>
+    <p class="section-eyebrow">On-Site</p>
     <h2>The Farmhouse</h2>
     <p>
       Built in 1793 and restored over the past several years. Included with
@@ -58,7 +58,7 @@ ogImage: /assets/images/og-default.webp
 <!-- NEARBY RENTALS -->
 <section class="lodging-body">
   <div class="lodging-section" id="nearby">
-    <p class="lodging-ring-label">5–15 minutes from the farm</p>
+    <p class="section-eyebrow">5–15 minutes from the farm</p>
     <h2 class="lodging-section-heading">Nearby Rentals</h2>
     <p class="lodging-section-intro">
       There are dozens of lakeside cabins, cottages, and whole-house rentals
@@ -186,7 +186,7 @@ ogImage: /assets/images/og-default.webp
 
 <!-- HOTELS -->
 <section class="lodging-hotels-section" id="hotels">
-  <p class="lodging-ring-label">Under 30 minutes</p>
+  <p class="section-eyebrow">Under 30 minutes</p>
   <h2 class="lodging-section-heading">Hotels</h2>
   <p class="lodging-section-intro">
     Augusta sits about 25 minutes south on Route 17, with a cluster of hotels
@@ -197,7 +197,6 @@ ogImage: /assets/images/og-default.webp
   <ul class="lodging-hotels">
     {% for hotel in lodging.hotels %}
     <li class="lodging-hotel">
-      {% if hotel.url %}
       <a
         href="{{ hotel.url }}"
         target="_blank"
@@ -206,9 +205,6 @@ ogImage: /assets/images/og-default.webp
       >
         {{ hotel.name }}
       </a>
-      {% else %}
-      <p class="lodging-hotel-name">{{ hotel.name }}</p>
-      {% endif %}
       <p class="lodging-hotel-detail">
         {{ hotel.address }} · {{ hotel.phone }}
       </p>
