@@ -64,18 +64,19 @@
   object-fit: cover;
   display: block;
 }
+/* --ar: a per-photo shape override, set inline from galleryPage.json */
 .gallery-photo--full {
   grid-column: 1 / -1;
-  aspect-ratio: 5 / 2;
+  aspect-ratio: var(--ar, 5 / 2);
 }
 .gallery-photo--half {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: var(--ar, 4 / 5);
 }
 .gallery-photo--half-landscape {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: var(--ar, 3 / 2);
 }
 .gallery-photo--stack {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: var(--ar, 4 / 5);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -113,5 +114,20 @@
   }
   .gallery-photo--full {
     aspect-ratio: 3 / 2;
+  }
+
+  /* Stacked on phones: landscape photos and full-width bands show uncropped,
+     in their real shape (--native-ar, set inline by gallery.html).
+     Portrait photos in half boxes keep their 4:5 crop. */
+  .gallery-photo--native {
+    aspect-ratio: var(--native-ar);
+  }
+  .gallery-photo--stack {
+    aspect-ratio: auto;
+  }
+  .gallery-photo--stack img {
+    flex: none;
+    height: auto;
+    aspect-ratio: var(--native-ar);
   }
 }

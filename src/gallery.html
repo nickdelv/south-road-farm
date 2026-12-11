@@ -23,52 +23,23 @@ ogImage: /assets/images/og-default.webp
     </a>
     {% endfor %}
   </div>
-  {% for section in galleryPage.sections %}
+  {# gallerySections: galleryPage with each photo's classes and styles worked
+  out in gallery.11tydata.js #} {% for section in gallerySections %}
   <div class="gallery-section" id="{{ section.id }}">
     <h2 class="gallery-section-heading">{{ section.heading }}</h2>
     <p class="gallery-section-intro">{{ section.intro }}</p>
     <div class="gallery-grid">
       {% for photo in section.photos %}
-      <div
-        class="gallery-photo gallery-photo--{{ photo.layout }}"
-        {%
-        if
-        photo.aspectRatio
-        %}
-        style="aspect-ratio: {{ photo.aspectRatio }}"
-        {%
-        endif
-        %}
-      >
-        {% if photo.layout == "stack" %} {% for i in [0, 1] %}
+      <div class="{{ photo.boxClass }}" style="{{ photo.boxStyle }}">
+        {% for img in photo.images %}
         <img
-          src="/assets/images/{{ photo.src[i] }}"
-          alt="{{ photo.alt[i] }}"
+          src="/assets/images/{{ img.src }}"
+          alt="{{ img.alt }}"
           loading="lazy"
           decoding="async"
-          {%
-          if
-          photo.objectPosition[i]
-          %}style="object-position: {{ photo.objectPosition[i] }}"
-          {%
-          endif
-          %}
+          style="{{ img.style }}"
         />
-        {% endfor %} {% else %}
-        <img
-          src="/assets/images/{{ photo.src }}"
-          alt="{{ photo.alt }}"
-          loading="lazy"
-          decoding="async"
-          {%
-          if
-          photo.objectPosition
-          %}style="object-position: {{ photo.objectPosition }}"
-          {%
-          endif
-          %}
-        />
-        {% endif %}
+        {% endfor %}
       </div>
       {% endfor %}
     </div>

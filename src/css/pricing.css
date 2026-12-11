@@ -9,6 +9,14 @@
   font-style: italic;
   margin-top: 16px;
 }
+.pricing-header-wayfinder a {
+  color: var(--cream);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pricing-header-wayfinder a:hover {
+  color: var(--amber);
+}
 
 /* ── Pricing body ── */
 .pricing-body {
@@ -90,6 +98,18 @@
   content: "–";
   position: absolute;
   left: 0;
+  color: var(--amber);
+}
+
+/* ── Inline links inside lists ── */
+.pricing-col ul li a,
+.pricing-rules-list li a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pricing-col ul li a:hover,
+.pricing-rules-list li a:hover {
   color: var(--amber);
 }
 
@@ -262,6 +282,29 @@
   color: var(--amber);
 }
 
+/* ── Photo band above midweek (crop high so faces stay in frame) ── */
+.pricing-photo-band img {
+  object-position: center 20%;
+}
+
+/* ── Midweek micro weddings (quieter secondary offer) ── */
+.pricing-midweek {
+  background: var(--cream-warm);
+  padding: 0 var(--pad-x-wide) var(--pad-v-sm);
+  scroll-margin-top: 80px;
+}
+.pricing-midweek-price {
+  font-family: "Crimson Text", serif;
+  font-size: clamp(32px, 3vw, 44px);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--forest);
+  margin-bottom: 40px;
+}
+.pricing-midweek-cta {
+  margin-top: 48px;
+}
+
 /* ── How booking works (forest bg) ── */
 .pricing-steps {
   background: var(--forest);
@@ -316,62 +359,6 @@
   color: var(--white);
 }
 
-/* ── Partner perks ── */
-.pricing-perks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 480px;
-}
-.pricing-perks-img {
-  overflow: hidden;
-  position: relative;
-}
-.pricing-perks-img img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.pricing-perks-content {
-  background: var(--cream);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: var(--pad-v-sm) var(--pad-x-wide);
-}
-.pricing-perks-content .pricing-group-heading {
-  margin: 0 0 32px;
-}
-.pricing-perks-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-.pricing-perk h3 {
-  font-family: "Jost", sans-serif;
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--forest);
-  margin-bottom: 8px;
-}
-.pricing-perk h3 a {
-  color: var(--forest);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.pricing-perk h3 a:hover {
-  color: var(--amber);
-}
-.pricing-perk p {
-  font-family: "Jost", sans-serif;
-  font-size: 16px;
-  font-weight: 300;
-  line-height: 1.7;
-  color: var(--stone);
-}
-
 /* ── Responsive ── */
 @media (max-width: 900px) {
   .pricing-guide-layout {
@@ -394,15 +381,6 @@
   .pricing-steps-grid {
     grid-template-columns: 1fr 1fr;
     gap: 32px;
-  }
-  .pricing-perks {
-    grid-template-columns: 1fr;
-  }
-  .pricing-perks-img {
-    height: 400px;
-  }
-  .pricing-perks-content {
-    padding: 64px var(--pad-x);
   }
   .pricing-guide-item {
     flex-direction: column;
