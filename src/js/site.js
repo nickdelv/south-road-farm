@@ -53,7 +53,7 @@
     }
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeMenu();
+    if (e.key === "Escape" && overlay) closeMenu();
   });
 
   // Scroll observer to toggle .scrolled class on nav

@@ -1,0 +1,260 @@
+---
+title: The Real Wedding Budget
+description: What will your wedding really cost? A gut check at typical Maine prices, and a free worksheet built from our own wedding budget, line by line.
+ogImage: /assets/images/og-default.webp
+permalink: /budget/
+noindex: true
+landing: true
+# The worksheet's /copy link: opens Google's "Make a copy" page in a new tab.
+worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5CHYVfjjV-0Re8VzXR1g/copy"
+---
+
+{% extends "layouts/base.html" %} {% block head %}
+<link rel="stylesheet" href="/css/budget.css?v=3" />
+{% endblock %} {% block body %}
+
+<!-- HERO: the hook, the gut check, the worksheet -->
+<section class="bl-hero" id="hero">
+  <div class="bl-hero-bg" aria-hidden="true"></div>
+  <div class="bl-hero-inner">
+    <div class="bl-hero-copy">
+      <p class="section-eyebrow">The Real Wedding Budget</p>
+      <h1>What will your wedding really cost?</h1>
+      <p class="bl-lede bl-lede-long">
+        Money is the thing couples ask us about most. So here's a gut check at
+        typical Maine prices, and a free worksheet built from our own wedding
+        budget, line by line, the parts where we went over included.
+      </p>
+      <p class="bl-lede bl-lede-short">
+        A gut check at typical Maine prices, and a free worksheet built from our
+        own wedding budget.
+      </p>
+      <p class="bl-sig">Nick, South Road Farm</p>
+      <a class="bl-scroll" href="#why">
+        See what goes into the number <span aria-hidden="true">&darr;</span>
+      </a>
+    </div>
+
+    <form class="gc" id="gut-check" onsubmit="return false;">
+      <p class="gc-title">Your gut check</p>
+
+      <label class="gc-q" for="gc-kind">
+        <span class="gc-label">What kind of wedding?</span>
+        <select id="gc-kind" name="kind">
+          {%- for kind in budget.kinds %} {%- if kind.id == budget.default.kind
+          %}
+          <option value="{{ kind.id }}" selected>{{ kind.name }}</option>
+          {%- else %}
+          <option value="{{ kind.id }}">{{ kind.name }}</option>
+          {%- endif %} {%- endfor %}
+        </select>
+      </label>
+
+      <div class="gc-q">
+        <div class="gc-guests-head">
+          <label class="gc-label" for="gc-guests">How many guests?</label>
+          <output id="gc-guests-out" for="gc-guests"
+            >{{ budget.default.guests }}</output
+          >
+        </div>
+        <div class="gc-guests">
+          <button
+            type="button"
+            class="gc-step"
+            data-step="-5"
+            aria-label="5 fewer guests"
+          >
+            &minus;
+          </button>
+          <input
+            type="range"
+            id="gc-guests"
+            name="guests"
+            min="{{ budget.guests.min }}"
+            max="{{ budget.guests.max }}"
+            value="{{ budget.default.guests }}"
+          />
+          <button
+            type="button"
+            class="gc-step"
+            data-step="5"
+            aria-label="5 more guests"
+          >
+            +
+          </button>
+        </div>
+        <p class="gc-hint">Count everyone, you two included.</p>
+      </div>
+
+      <div class="gc-result" aria-live="polite">
+        <p class="gc-setup" id="gc-setup">{{ budget.defaultResult.setup }}</p>
+        <p class="gc-range" id="gc-range">{{ budget.defaultResult.range }}</p>
+        <p class="gc-note">
+          Where a typical Maine wedding lands, all in. A starting place, not a
+          rule.
+        </p>
+        <p class="gc-extra" id="gc-extra" hidden></p>
+        <p class="gc-farm" id="gc-farm" hidden></p>
+      </div>
+
+      <a
+        class="gc-cta js-worksheet"
+        href="{{ worksheetUrl }}"
+        target="_blank"
+        rel="noopener"
+        >Get the full worksheet</a
+      >
+      <p class="gc-sub">
+        Free. Your own copy in Google Sheets to build together. Easiest on a
+        laptop.
+        <button type="button" class="gc-share js-share">
+          Send it to yourself
+        </button>
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section class="bl-why" id="why">
+  <div class="bl-why-text fade-in">
+    <p class="section-eyebrow">Why the worksheet</p>
+    <h2>See what goes into the number</h2>
+    <div class="bl-why-body">
+      <p>
+        That range is where a typical Maine wedding lands. It's a starting
+        place, not a rule. Bring it down, bring it up. What matters is seeing
+        what goes into it.
+      </p>
+      <p>
+        We'd rather you see every cost up front. So the worksheet puts each line
+        in front of you: food, drinks, photos, outfits, rings, and the
+        easy-to-forget ones like tips, tax and service charges. Delete the lines
+        you don't need. Add your own. Change any number, and the total follows.
+      </p>
+      <p>
+        It's built for two. Sit down with your fiancé and make it yours,
+        together. You'll start planning with your eyes wide open, and with a
+        number you both own.
+      </p>
+      <div class="bl-why-cta">
+        <a
+          class="btn-dark js-worksheet"
+          href="{{ worksheetUrl }}"
+          target="_blank"
+          rel="noopener"
+          >Get the full worksheet</a
+        >
+      </div>
+    </div>
+  </div>
+  <div class="bl-why-photo">
+    <img
+      src="/assets/images/alex-nick-wedding-629.webp"
+      alt="Nick and Alex close together under the string lights on their wedding night"
+      width="1067"
+      height="1600"
+      loading="lazy"
+    />
+  </div>
+</section>
+
+<section class="bl-inside">
+  <div class="bl-inside-head fade-in">
+    <p class="section-eyebrow">What's inside</p>
+    <h2>The whole picture, before you call a single vendor</h2>
+  </div>
+  <ol class="bl-inside-list fade-in">
+    <li>
+      <h3>Your budget</h3>
+      <p>
+        The worksheet. Every line starts at a typical Maine price for your kind
+        of wedding and guest count. Type your quotes over it as they come in.
+        Every price comes from a source listed in the sheet.
+      </p>
+    </li>
+    <li>
+      <h3>Nick &amp; Alex's wedding</h3>
+      <p>
+        Our real wedding from 2022: what we budgeted, what we spent, and our
+        bar, bottle by bottle.
+      </p>
+    </li>
+    <li>
+      <h3>Kinds of weddings</h3>
+      <p>
+        From just the two of you to a full weekend: what each kind of wedding
+        usually costs and what you get.
+      </p>
+    </li>
+    <li>
+      <h3>Venue questions</h3>
+      <p>
+        What to ask on every tour, with South Road Farm's answers filled in and
+        room to compare three more venues.
+      </p>
+    </li>
+  </ol>
+</section>
+
+<!-- NICK & ALEX -->
+<section class="bl-story">
+  <div class="bl-story-photo">
+    <img
+      src="/assets/images/alex-nick-wedding-634.webp"
+      alt="Alex and Nick at the food truck window on their wedding night"
+      width="1800"
+      height="2700"
+      loading="lazy"
+    />
+  </div>
+  <div class="bl-story-text fade-in">
+    <p class="section-eyebrow">Our wedding, line by line</p>
+    <h2>Why I'm sharing this</h2>
+    <p class="bl-story-meta">
+      October 22, 2022 &middot; New Hampshire &middot; 117 people &middot; plus
+      a Friday welcome party
+    </p>
+    <p>
+      I own South Road Farm. This is one wedding, Alex's and mine, from 2022. It
+      cost more than most: half of Maine couples spend under about $19,000. It's
+      not what a wedding should cost or needs to cost, and it's not about
+      looking fancy. It's just one real data point. Use the lines that help and
+      skip the ones that don't.
+    </p>
+    <blockquote>
+      Would we spend it again? Yes. We'll never get all those people in one room
+      again.
+    </blockquote>
+    <div class="bl-story-cta">
+      <a
+        class="btn-hero js-worksheet"
+        href="{{ worksheetUrl }}"
+        target="_blank"
+        rel="noopener"
+        >Get the full worksheet</a
+      >
+      <button type="button" class="bl-share js-share">
+        Send it to yourself
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <p class="section-eyebrow">Let's Talk</p>
+  <h2>Walk through it with us</h2>
+  <p>Numbers, logistics, availability. Reach out and we'll walk through it.</p>
+  <div>
+    <a href="/contact/" class="btn-dark">Schedule a Call</a>
+    <a href="/" class="btn-outline">See the Farm</a>
+  </div>
+</section>
+
+<script type="application/json" id="budget-data">
+  {{ budget | dump | safe }}
+</script>
+{% endblock %} {% block scripts %}
+<script defer src="/js/budget.js?v=4"></script>
+{% endblock %}
