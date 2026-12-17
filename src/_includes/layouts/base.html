@@ -55,7 +55,8 @@
     {% endif %}{% endblock %}
   </head>
   <body>
-    {% include "components/header.html" %}
+    {% if landing %} {% include "components/header-landing.html" %} {% else %}
+    {% include "components/header.html" %} {% endif %}
 
     <main class="{{ mainClass }}">
       {% block body %}{{ content | safe }}{% endblock %}

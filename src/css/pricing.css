@@ -103,13 +103,15 @@
 
 /* ── Inline links inside lists ── */
 .pricing-col ul li a,
-.pricing-rules-list li a {
+.pricing-rules-list li a,
+.pricing-note a {
   color: var(--forest);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .pricing-col ul li a:hover,
-.pricing-rules-list li a:hover {
+.pricing-rules-list li a:hover,
+.pricing-note a:hover {
   color: var(--amber);
 }
 
@@ -122,6 +124,9 @@
   color: var(--stone);
   margin-top: 40px;
   max-width: 640px;
+}
+.pricing-note + .pricing-note {
+  margin-top: 8px;
 }
 
 /* ── Add-on ── */
@@ -322,6 +327,17 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 48px;
+}
+.pricing-steps-note {
+  font-family: "Jost", sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(var(--cream-rgb), 0.6);
+  max-width: 640px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(var(--cream-rgb), 0.12);
 }
 .pricing-step-number {
   font-family: "Jost", sans-serif;
