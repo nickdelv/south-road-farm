@@ -23,6 +23,17 @@
     "An elopement": "Most elopements have 20 guests or fewer.",
     "A micro wedding": "Micro weddings are 50 guests or fewer.",
   };
+  // At a kind's smallest count: the kind that fits a smaller wedding better
+  var KIND_MIN_NOTES = {
+    "Backyard or family land":
+      "Fewer than 20 guests? An elopement fits better.",
+    "A micro wedding": "Fewer than 20 guests? An elopement fits better.",
+    "A one-day wedding": "Fewer than 50 guests? A micro wedding fits better.",
+    "A full weekend wedding":
+      "Fewer than 50 guests? A micro wedding fits better.",
+    "Bigger and more designed":
+      "Fewer than 100 guests? A one-day or weekend wedding fits better.",
+  };
 
   function money(n) {
     return "$" + Math.round(n).toLocaleString("en-US");
@@ -50,6 +61,9 @@
 
   function kindName(id) {
     return D.kinds[id - 1].name;
+  }
+  function minGuests(kindId) {
+    return Math.max(D.guests.min, D.kinds[kindId - 1].minGuests || 0);
   }
   function maxGuests(kindId) {
     var k = D.kinds[kindId - 1].maxGuests;
@@ -96,16 +110,16 @@
     var k = +kindSel.value;
     var name = kindName(k);
 
-    // A smaller kind caps the guests; switching back restores their number.
+    // Each kind has its own guest range. Switching to a kind moves the count
+    // into its range; switching back restores the number they picked.
+    var min = minGuests(k);
     var max = maxGuests(k);
-    var g = Math.min(wanted, max);
+    var g = Math.max(min, Math.min(wanted, max));
+    guests.min = min;
     guests.max = max;
     guests.value = g;
     guestsOut.textContent = g;
-    guests.style.setProperty(
-      "--fill",
-      ((g - D.guests.min) / (max - D.guests.min)) * 100 + "%"
-    );
+    guests.style.setProperty("--fill", ((g - min) / (max - min)) * 100 + "%");
 
     var typical = D.typical[String(k)][g - D.guests.min];
 
@@ -118,6 +132,7 @@
 
     var notes = [];
     if (KIND_NOTES[name] && g === max) notes.push(KIND_NOTES[name]);
+    if (KIND_MIN_NOTES[name] && g === min) notes.push(KIND_MIN_NOTES[name]);
     if (name === BACKYARD) {
       notes.push(
         "That's with a hired caterer and rentals. Doing the food and decor yourselves brings it down."

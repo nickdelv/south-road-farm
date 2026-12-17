@@ -35,6 +35,11 @@ GUESTS_MAX = {"other": 200, "farm": 150}  # the farm holds up to 150 guests
 # The sheet's own guest notes (Your budget G9): 10 for just the two of you,
 # 20 for an elopement, 50 for a micro wedding.
 KIND_MAX_GUESTS = {1: 10, 2: 20, 4: 50}
+# Where each kind starts on the page's slider. Below these, the fixed costs
+# (venue, photographer, DJ, coordinator) make the total read like a mistake.
+# Micro picks up where an elopement ends, one-day and weekend where micro
+# ends, and bigger at 100 (the sheet's Kinds of weddings tab says 120 to 175).
+KIND_MIN_GUESTS = {3: 20, 4: 20, 5: 50, 6: 50, 7: 100}
 BAND = {"low": 0.8, "high": 1.2}
 
 
@@ -283,7 +288,12 @@ def main():
         "drinks": drinks,
         "band": BAND,
         "kinds": [
-            {"id": i + 1, "name": name, "maxGuests": KIND_MAX_GUESTS.get(i + 1)}
+            {
+                "id": i + 1,
+                "name": name,
+                "minGuests": KIND_MIN_GUESTS.get(i + 1, GUESTS_MIN),
+                "maxGuests": KIND_MAX_GUESTS.get(i + 1),
+            }
             for i, name in enumerate(kinds)
         ],
         "guests": {"min": GUESTS_MIN, "max": GUESTS_MAX["other"], "default": 100},
