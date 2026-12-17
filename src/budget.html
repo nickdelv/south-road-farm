@@ -57,6 +57,7 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
             >{{ budget.default.guests }}</output
           >
         </div>
+        {%- set gcMin = budget.kinds[budget.default.kind - 1].minGuests %}
         <div class="gc-guests">
           <button
             type="button"
@@ -70,9 +71,10 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
             type="range"
             id="gc-guests"
             name="guests"
-            min="{{ budget.guests.min }}"
+            min="{{ gcMin }}"
             max="{{ budget.guests.max }}"
             value="{{ budget.default.guests }}"
+            style="--fill: {{ (budget.default.guests - gcMin) / (budget.guests.max - gcMin) * 100 }}%"
           />
           <button
             type="button"
@@ -91,7 +93,8 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
         <p class="gc-range" id="gc-range">{{ budget.defaultResult.range }}</p>
         <p class="gc-note">
           Where a typical Maine wedding lands, all in. A starting place, not a
-          rule.
+          rule. Bring it down, bring it up. What matters is seeing what goes
+          into it.
         </p>
         <p class="gc-extra" id="gc-extra" hidden></p>
         <p class="gc-farm" id="gc-farm" hidden></p>
@@ -121,11 +124,6 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
     <p class="section-eyebrow">Why the worksheet</p>
     <h2>See what goes into the number</h2>
     <div class="bl-why-body">
-      <p>
-        That range is where a typical Maine wedding lands. It's a starting
-        place, not a rule. Bring it down, bring it up. What matters is seeing
-        what goes into it.
-      </p>
       <p>
         We'd rather you see every cost up front. So the worksheet puts each line
         in front of you: food, drinks, photos, outfits, rings, and the
@@ -256,5 +254,5 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
   {{ budget | dump | safe }}
 </script>
 {% endblock %} {% block scripts %}
-<script defer src="/js/budget.js?v=4"></script>
+<script defer src="/js/budget.js?v=5"></script>
 {% endblock %}
