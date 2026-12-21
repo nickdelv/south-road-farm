@@ -1,8 +1,9 @@
 // /budget/ "everything" card. The numbers come from src/_data/budget.json,
-// made from the worksheet by scripts/budget-export.py: every tile's typical
+// made from the worksheet by scripts/budget-export.py: every line's typical
 // and "care less" (low end) price at every guest count, already rounded the
 // way the worksheet's "Your estimate" column rounds them. This file only adds
-// them up. Each tap goes: in, care less, skipped, back in.
+// them up. Each tap on a receipt line goes: in, care less, skipped, back in.
+// The receipt has two looks while we choose (data-look: playful or real).
 (function () {
   var dataEl = document.getElementById("budget-data");
   var box = document.getElementById("everything");
@@ -15,15 +16,16 @@
   var amountEl = document.getElementById("ev-amount");
   var wasEl = document.getElementById("ev-was");
   var statusEl = document.getElementById("ev-status");
-  var fixedEl = document.getElementById("ev-fixed");
   var resetBtn = document.getElementById("ev-reset");
-  var tileEls = box.querySelectorAll(".ev-tile");
+  var tileEls = box.querySelectorAll(".rc-line");
+  function $(id) {
+    return document.getElementById(id);
+  }
 
   var TILE = {};
   E.tiles.forEach(function (t) {
     TILE[t.id] = t;
   });
-  var TAG = ["", "Care less", "Skipped"];
   var NEXT = ["Tap to care less", "Tap to skip", "Tap to put it back"];
   var state = {}; // tile id: 0 in, 1 care less, 2 skipped
   var shown = E.startTotal; // what the big number reads right now
@@ -34,6 +36,13 @@
 
   function money(n) {
     return "$" + Math.round(n).toLocaleString("en-US");
+  }
+  // The realistic receipt prints cents: 6,500.00
+  function cents(n) {
+    return Math.round(n).toLocaleString("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
   }
   // A tile price: one number if it doesn't change with guests, else a list
   function at(v, g) {
@@ -76,23 +85,36 @@
       ((g - E.guests.min) / (E.guests.max - E.guests.min)) * 100 + "%"
     );
 
+    var real = box.getAttribute("data-look") === "real";
     var fixed = at(E.fixed.typical, g);
     var all = fixed;
     var yours = fixed;
+    var less = 0; // what "care less" took off
+    var skipped = 0; // what skipping took off
     var changed = false;
     tileEls.forEach(function (el) {
       var t = TILE[el.getAttribute("data-tile")];
       var s = state[t.id] || 0;
       var typical = at(t.typical, g);
-      var now = s === 0 ? typical : s === 1 ? at(t.low, g) : 0;
+      var low = at(t.low, g);
+      var now = s === 0 ? typical : s === 1 ? low : 0;
       all += typical;
       yours += now;
+      if (s === 1) less += typical - low;
+      if (s === 2) skipped += typical;
       if (s) changed = true;
       el.setAttribute("data-state", s);
-      el.querySelector(".ev-price").textContent = money(
-        s === 2 ? typical : now
-      );
-      el.querySelector(".ev-tag").textContent = TAG[s];
+      // Playful: the lower price is written in next to the old one.
+      // Realistic: the line keeps its price and a discount line prints under it.
+      el.querySelector(".rc-now").textContent = real
+        ? cents(typical)
+        : money(s === 1 ? low : typical);
+      el.querySelector(".rc-old").textContent =
+        !real && s === 1 ? money(typical) : "";
+      el.querySelector(".rc-sub-l").textContent =
+        s === 1 ? "Care less" : s === 2 ? "Void" : "";
+      el.querySelector(".rc-sub-r").textContent =
+        s === 1 ? "-" + cents(typical - low) : "";
       el.setAttribute(
         "aria-label",
         t.label +
@@ -104,13 +126,19 @@
       );
     });
 
-    fixedEl.textContent = money(fixed);
-    labelEl.textContent = changed
-      ? "Yours so far"
-      : "Everything, at typical Maine prices";
+    $("rc-fixed").textContent = real ? cents(fixed) : money(fixed);
+    $("rc-guests").textContent = g;
+    $("rc-all").textContent = cents(all);
+    $("rc-less").textContent = (less ? "-" : "") + cents(less);
+    $("rc-skip").textContent = (skipped ? "-" : "") + cents(skipped);
+    $("rc-amt").textContent = real ? "$" + cents(yours) : money(yours);
+    $("rc-saved").textContent =
+      !real && yours < all ? "took out " + money(all - yours) : "";
+
+    labelEl.textContent = changed ? "Yours so far" : "Everything included";
     wasEl.textContent = changed
-      ? "Everything was " + money(all) + "."
-      : "A one-day wedding with every usual piece.";
+      ? "With everything: " + money(all) + "."
+      : "A one-day wedding at typical Maine prices.";
     resetBtn.hidden = !changed;
     statusEl.textContent =
       (changed ? "Yours so far: " : "Everything: ") + money(yours);
@@ -140,7 +168,30 @@
       render();
     });
   });
-  render();
+
+  // TEMPORARY while we choose: the Playful / Realistic switch, also ?look=real
+  var lookBtns = document.querySelectorAll(".look-switch [data-look]");
+  function setLook(look) {
+    box.setAttribute("data-look", look);
+    lookBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-look") === look);
+    });
+    render();
+  }
+  lookBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var look = b.getAttribute("data-look");
+      var url = new URL(location.href);
+      url.searchParams.set("look", look);
+      history.replaceState(null, "", url);
+      setLook(look);
+    });
+  });
+  setLook(
+    new URLSearchParams(location.search).get("look") === "real"
+      ? "real"
+      : "playful"
+  );
 
   function track(name) {
     if (typeof gtag === "function") {

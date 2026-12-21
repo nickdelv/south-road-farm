@@ -10,7 +10,11 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
 ---
 
 {% extends "layouts/base.html" %} {% block head %}
-<link rel="stylesheet" href="/css/budget.css?v=4" />
+<link rel="stylesheet" href="/css/budget.css?v=5" />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Courier+Prime&display=swap"
+/>
 {% endblock %} {% block body %}
 
 <!-- HERO: the promise, everything a wedding can cost, the worksheet -->
@@ -36,7 +40,7 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
     </div>
 
     {%- set ev = budget.everything %}
-    <div class="gc ev" id="everything">
+    <div class="gc ev" id="everything" data-look="playful">
       <div class="gc-q">
         <div class="gc-guests-head">
           <label class="gc-label" for="ev-guests">How many guests?</label>
@@ -75,36 +79,113 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
       </div>
 
       <div class="ev-total">
-        <p class="ev-label" id="ev-label">
-          Everything, at typical Maine prices
-        </p>
+        <p class="ev-label" id="ev-label">Everything included</p>
         <p class="ev-amount" id="ev-amount">{{ ev.start }}</p>
         <p class="ev-was" id="ev-was">
-          A one-day wedding with every usual piece.
+          A one-day wedding at typical Maine prices.
         </p>
       </div>
       <p class="ev-sr" id="ev-status" aria-live="polite"></p>
 
-      <p class="ev-how">Tap what you care less about. Tap again to skip it.</p>
-      <ul class="ev-tiles">
-        {%- for t in ev.tiles %}
-        <li>
-          <button
-            type="button"
-            class="ev-tile"
-            data-tile="{{ t.id }}"
-            data-state="0"
-          >
-            <span class="ev-name">{{ t.label }}</span>
-            <span class="ev-price">{{ t.start }}</span>
-            <span class="ev-tag"></span>
-          </button>
-        </li>
-        {%- endfor %}
-      </ul>
-      <p class="ev-fixed">
-        Also in there: <span id="ev-fixed">{{ ev.fixed.start }}</span> for tips,
-        insurance, the license and the officiant.
+      <div class="ev-make">
+        <p class="ev-make-h">Make it yours</p>
+        <p class="ev-how">Tap once: care less. Tap twice: skip it.</p>
+      </div>
+
+      {#- The receipt. Its torn edges are a zigzag drawn once here. #} {%- set
+      zz %}0,0{% for x in range(0, 201, 5) %} {{ x }},{{ 8 if (x / 5) % 2 else 0
+      }}{% endfor %} 200,0{% endset %}
+      <div class="rc">
+        <svg
+          class="rc-edge rc-edge-top"
+          viewBox="0 0 200 8"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <polygon points="{{ zz }}" />
+        </svg>
+        <div class="rc-paper">
+          <p class="rc-head" aria-hidden="true">
+            South Road Farm<br />The real wedding budget<br /><span
+              id="rc-guests"
+              >{{ ev.guests.default }}</span
+            >
+            guests &middot; one day<br />Typical Maine prices
+          </p>
+          <ul class="rc-lines">
+            {%- for t in ev.tiles %}
+            <li>
+              <button
+                type="button"
+                class="rc-line"
+                data-tile="{{ t.id }}"
+                data-state="0"
+              >
+                <span class="rc-row">
+                  <span class="rc-name">{{ t.label }}</span>
+                  <span class="rc-note" aria-hidden="true">care less</span>
+                  <span class="rc-dots" aria-hidden="true"></span>
+                  <span class="rc-price"
+                    ><span class="rc-old"></span
+                    ><span class="rc-now">{{ t.start }}</span></span
+                  >
+                  <svg
+                    class="rc-scribble"
+                    viewBox="0 0 400 20"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      pathLength="1"
+                      d="M2 12 C 50 4, 90 18, 140 10 S 230 4, 280 12 S 360 17, 398 7"
+                    />
+                  </svg>
+                </span>
+                <span class="rc-sub" aria-hidden="true"
+                  ><span class="rc-sub-l"></span><span class="rc-sub-r"></span
+                ></span>
+              </button>
+            </li>
+            {%- endfor %}
+            <li class="rc-fixed">
+              <span class="rc-row">
+                <span class="rc-name">Easy to forget</span>
+                <span class="rc-dots" aria-hidden="true"></span>
+                <span class="rc-price"
+                  ><span class="rc-now" id="rc-fixed"
+                    >{{ ev.fixed.start }}</span
+                  ></span
+                >
+              </span>
+              <span class="rc-sub"
+                >Tips, insurance, the license and the officiant</span
+              >
+            </li>
+          </ul>
+          <div class="rc-sum" aria-hidden="true">
+            <p><span>Everything</span><span id="rc-all"></span></p>
+            <p><span>Care less</span><span id="rc-less"></span></p>
+            <p><span>Skipped</span><span id="rc-skip"></span></p>
+          </div>
+          <p class="rc-total" aria-hidden="true">
+            <span class="rc-label">Total</span>
+            <span class="rc-saved" id="rc-saved"></span>
+            <span class="rc-amt" id="rc-amt">{{ ev.start }}</span>
+          </p>
+          <p class="rc-foot" aria-hidden="true">
+            <span class="rc-barcode"></span>Now make it yours
+          </p>
+        </div>
+        <svg
+          class="rc-edge"
+          viewBox="0 0 200 8"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <polygon points="{{ zz }}" />
+        </svg>
+      </div>
+      <p class="ev-resetline">
         <button type="button" class="ev-reset" id="ev-reset" hidden>
           Put everything back
         </button>
@@ -122,16 +203,21 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
         this page in your browser first. Google needs to know it's you to make
         your copy.
       </div>
-      <p class="gc-sub">
-        Free. Google makes you your own copy. Then tap Share in the sheet and
-        add your partner.
+      <p class="gc-sub">Free. You get your own copy in Google Sheets.</p>
+      <p class="gc-sub gc-sub-share">
         <button type="button" class="gc-share js-share">
-          Send it to your partner
+          Or send this page to your partner
         </button>
       </p>
     </div>
   </div>
 </section>
+
+<!-- TEMPORARY while we choose a receipt look: remove before merging -->
+<div class="look-switch" role="group" aria-label="Receipt look">
+  <button type="button" data-look="playful">Playful</button>
+  <button type="button" data-look="real">Realistic</button>
+</div>
 
 <!-- WHAT'S INSIDE -->
 <section class="bl-why" id="why">
@@ -247,5 +333,5 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
   {{ budget | dump | safe }}
 </script>
 {% endblock %} {% block scripts %}
-<script defer src="/js/budget.js?v=6"></script>
+<script defer src="/js/budget.js?v=7"></script>
 {% endblock %}
