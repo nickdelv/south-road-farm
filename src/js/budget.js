@@ -159,9 +159,19 @@
     });
   });
 
-  // Inside Instagram's own browser, Google doesn't know who you are, so the
-  // copy step asks you to sign in. Say how to open the page in a browser.
-  if (/Instagram/i.test(navigator.userAgent)) {
+  // Inside Instagram's or TikTok's own browser, Google doesn't know who you
+  // are, so the copy step asks you to sign in. Say how to open the page in a
+  // browser, with the app's name in it.
+  var ua = navigator.userAgent;
+  var inApp = /Instagram/i.test(ua)
+    ? "Instagram"
+    : /musical_ly|BytedanceWebview|TikTok/i.test(ua)
+      ? "TikTok"
+      : "";
+  if (inApp) {
+    document.querySelectorAll(".js-app-name").forEach(function (el) {
+      el.textContent = inApp;
+    });
     document.querySelectorAll(".js-ig-hint").forEach(function (el) {
       el.hidden = false;
     });
