@@ -3,7 +3,6 @@
 // and "care less" (low end) price at every guest count, already rounded the
 // way the worksheet's "Your estimate" column rounds them. This file only adds
 // them up. Each tap on a receipt line goes: in, care less, skipped, back in.
-// The receipt has two looks while we choose (data-look: playful or real).
 (function () {
   var dataEl = document.getElementById("budget-data");
   var box = document.getElementById("everything");
@@ -36,13 +35,6 @@
 
   function money(n) {
     return "$" + Math.round(n).toLocaleString("en-US");
-  }
-  // The realistic receipt prints cents: 6,500.00
-  function cents(n) {
-    return Math.round(n).toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    });
   }
   // A tile price: one number if it doesn't change with guests, else a list
   function at(v, g) {
@@ -85,12 +77,9 @@
       ((g - E.guests.min) / (E.guests.max - E.guests.min)) * 100 + "%"
     );
 
-    var real = box.getAttribute("data-look") === "real";
     var fixed = at(E.fixed.typical, g);
     var all = fixed;
     var yours = fixed;
-    var less = 0; // what "care less" took off
-    var skipped = 0; // what skipping took off
     var changed = false;
     tileEls.forEach(function (el) {
       var t = TILE[el.getAttribute("data-tile")];
@@ -100,21 +89,11 @@
       var now = s === 0 ? typical : s === 1 ? low : 0;
       all += typical;
       yours += now;
-      if (s === 1) less += typical - low;
-      if (s === 2) skipped += typical;
       if (s) changed = true;
       el.setAttribute("data-state", s);
-      // Playful: the lower price is written in next to the old one.
-      // Realistic: the line keeps its price and a discount line prints under it.
-      el.querySelector(".rc-now").textContent = real
-        ? cents(typical)
-        : money(s === 1 ? low : typical);
-      el.querySelector(".rc-old").textContent =
-        !real && s === 1 ? money(typical) : "";
-      el.querySelector(".rc-sub-l").textContent =
-        s === 1 ? "Care less" : s === 2 ? "Void" : "";
-      el.querySelector(".rc-sub-r").textContent =
-        s === 1 ? "-" + cents(typical - low) : "";
+      // Care less: the lower price is written in next to the old one
+      el.querySelector(".rc-now").textContent = money(s === 1 ? low : typical);
+      el.querySelector(".rc-old").textContent = s === 1 ? money(typical) : "";
       el.setAttribute(
         "aria-label",
         t.label +
@@ -126,14 +105,10 @@
       );
     });
 
-    $("rc-fixed").textContent = real ? cents(fixed) : money(fixed);
-    $("rc-guests").textContent = g;
-    $("rc-all").textContent = cents(all);
-    $("rc-less").textContent = (less ? "-" : "") + cents(less);
-    $("rc-skip").textContent = (skipped ? "-" : "") + cents(skipped);
-    $("rc-amt").textContent = real ? "$" + cents(yours) : money(yours);
+    $("rc-fixed").textContent = money(fixed);
+    $("rc-amt").textContent = money(yours);
     $("rc-saved").textContent =
-      !real && yours < all ? "took out " + money(all - yours) : "";
+      yours < all ? "took out " + money(all - yours) : "";
 
     labelEl.textContent = changed ? "Yours so far" : "Everything included";
     wasEl.textContent = changed
@@ -169,29 +144,7 @@
     });
   });
 
-  // TEMPORARY while we choose: the Playful / Realistic switch, also ?look=real
-  var lookBtns = document.querySelectorAll(".look-switch [data-look]");
-  function setLook(look) {
-    box.setAttribute("data-look", look);
-    lookBtns.forEach(function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-look") === look);
-    });
-    render();
-  }
-  lookBtns.forEach(function (b) {
-    b.addEventListener("click", function () {
-      var look = b.getAttribute("data-look");
-      var url = new URL(location.href);
-      url.searchParams.set("look", look);
-      history.replaceState(null, "", url);
-      setLook(look);
-    });
-  });
-  setLook(
-    new URLSearchParams(location.search).get("look") === "real"
-      ? "real"
-      : "playful"
-  );
+  render();
 
   function track(name) {
     if (typeof gtag === "function") {

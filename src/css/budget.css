@@ -276,8 +276,8 @@ nav.nav-landing.nav-opaque {
   margin-top: 3px;
 }
 
-/* The receipt: every line in, care less or skipped.
-   Two looks while we choose (data-look on .ev): playful and real. */
+/* The receipt: a slip of paper. Every line is in, care less (the lower
+   price written in by hand) or skipped (scribbled out). */
 .ev {
   --amber-rgb: 196, 154, 90; /* shared.css has no triplet for --amber */
   --ink-amber: #a8782f; /* handwriting: amber dark enough to read on paper */
@@ -342,19 +342,11 @@ nav.nav-landing.nav-opaque {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.rc-old:empty,
-.rc-sub,
-.rc-scribble,
-.rc-head,
-.rc-sum,
-.rc-foot {
+.rc-old:empty {
   display: none;
 }
 .rc-fixed {
   padding: 6px 4px 2px;
-}
-.rc-fixed .rc-sub {
-  display: block;
 }
 .rc-total {
   display: flex;
@@ -385,15 +377,14 @@ nav.nav-landing.nav-opaque {
   cursor: pointer;
 }
 
-/* Playful: a slip of paper, prices written in by hand, lines scribbled out */
-.ev[data-look="playful"] .rc {
+.ev .rc {
   transform: rotate(-0.8deg);
 }
-.ev[data-look="playful"] .rc-paper {
+.ev .rc-paper {
   font-family: "Crimson Text", serif;
   font-size: 18px;
 }
-.ev[data-look="playful"] .rc-note {
+.ev .rc-note {
   font-family: "Caveat", cursive;
   font-size: 17px;
   line-height: 1;
@@ -401,10 +392,10 @@ nav.nav-landing.nav-opaque {
   opacity: 0;
   transition: opacity 0.25s;
 }
-.ev[data-look="playful"] .rc-line[data-state="1"] .rc-note {
+.ev .rc-line[data-state="1"] .rc-note {
   opacity: 1;
 }
-.ev[data-look="playful"] .rc-old {
+.ev .rc-old {
   font-size: 14px;
   color: var(--stone);
   text-decoration: line-through;
@@ -412,7 +403,7 @@ nav.nav-landing.nav-opaque {
   text-decoration-thickness: 2px;
   margin-right: 6px;
 }
-.ev[data-look="playful"] .rc-line[data-state="1"] .rc-now {
+.ev .rc-line[data-state="1"] .rc-now {
   display: inline-block;
   font-family: "Caveat", cursive;
   font-size: 23px;
@@ -420,7 +411,7 @@ nav.nav-landing.nav-opaque {
   color: var(--ink-amber);
   transform: rotate(-5deg);
 }
-.ev[data-look="playful"] .rc-scribble {
+.ev .rc-scribble {
   display: block;
   position: absolute;
   left: -6px;
@@ -431,7 +422,7 @@ nav.nav-landing.nav-opaque {
   overflow: visible;
   pointer-events: none;
 }
-.ev[data-look="playful"] .rc-scribble path {
+.ev .rc-scribble path {
   fill: none;
   stroke: var(--forest);
   stroke-width: 2.4;
@@ -441,172 +432,38 @@ nav.nav-landing.nav-opaque {
   opacity: 0; /* a round cap still shows a dot when nothing is drawn */
   transition: stroke-dashoffset 0.4s ease;
 }
-.ev[data-look="playful"] .rc-line[data-state="2"] .rc-scribble path {
+.ev .rc-line[data-state="2"] .rc-scribble path {
   stroke-dashoffset: 0;
   opacity: 1;
 }
-.ev[data-look="playful"] .rc-line[data-state="2"] {
+.ev .rc-line[data-state="2"] {
   color: #9a947f;
 }
-.ev[data-look="playful"] .rc-fixed .rc-sub {
+.ev .rc-fixed .rc-sub {
   font-family: "Jost", sans-serif;
   font-size: 12px;
   line-height: 1.4;
   color: var(--stone);
 }
-.ev[data-look="playful"] .rc-total {
+.ev .rc-total {
   border-top: 1.5px solid var(--forest);
   margin-top: 8px;
   padding-top: 10px;
 }
-.ev[data-look="playful"] .rc-label {
+.ev .rc-label {
   font-size: 20px;
 }
-.ev[data-look="playful"] .rc-saved {
+.ev .rc-saved {
   font-family: "Caveat", cursive;
   font-size: 19px;
   line-height: 1;
   color: var(--ink-amber);
 }
-.ev[data-look="playful"] .rc-amt {
+.ev .rc-amt {
   font-size: 28px;
   line-height: 1.1;
   background: rgba(var(--amber-rgb), 0.3);
   padding: 0 6px;
-}
-
-/* Realistic: a store receipt, discount lines and voids */
-.ev[data-look="real"] .rc-paper {
-  font-family: "Courier Prime", monospace;
-  font-size: 13.5px;
-  line-height: 1.45;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  padding: 14px 20px;
-}
-.ev[data-look="real"] .rc-head {
-  display: block;
-  text-align: center;
-  padding-bottom: 10px;
-  margin-bottom: 6px;
-  border-bottom: 1.5px dashed var(--stone);
-}
-.ev[data-look="real"] .rc-line,
-.ev[data-look="real"] .rc-fixed {
-  padding: 3px 2px;
-}
-.ev[data-look="real"] .rc-dots,
-.ev[data-look="real"] .rc-note,
-.ev[data-look="real"] .rc-old {
-  display: none;
-}
-.ev[data-look="real"] .rc-row {
-  justify-content: space-between;
-}
-.ev[data-look="real"] .rc-row::after {
-  content: "";
-  position: absolute;
-  left: -4px;
-  right: -4px;
-  top: 50%;
-  height: 1.5px;
-  background: var(--forest);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s;
-}
-.ev[data-look="real"] .rc-line[data-state="2"] .rc-row::after {
-  transform: scaleX(1);
-}
-.ev[data-look="real"] .rc-line[data-state="2"] {
-  color: var(--stone);
-}
-.ev[data-look="real"] .rc-line[data-state="1"] .rc-sub,
-.ev[data-look="real"] .rc-line[data-state="2"] .rc-sub {
-  display: flex;
-  justify-content: space-between;
-  padding-left: 16px;
-  color: var(--forest-ui);
-}
-.ev[data-look="real"] .rc-fixed .rc-sub {
-  padding-left: 16px;
-  font-size: 0.85em;
-  color: var(--forest-ui);
-}
-.ev[data-look="real"] .rc-sum {
-  display: block;
-  border-top: 1.5px dashed var(--stone);
-  margin-top: 8px;
-  padding-top: 8px;
-}
-.ev[data-look="real"] .rc-sum p {
-  display: flex;
-  justify-content: space-between;
-}
-.ev[data-look="real"] .rc-total {
-  font-size: 1.4em;
-  margin-top: 4px;
-}
-.ev[data-look="real"] .rc-saved {
-  display: none;
-}
-.ev[data-look="real"] .rc-foot {
-  display: block;
-  text-align: center;
-  border-top: 1.5px dashed var(--stone);
-  margin-top: 10px;
-  padding-top: 12px;
-}
-.ev[data-look="real"] .rc-barcode {
-  display: block;
-  width: 72%;
-  height: 34px;
-  margin: 0 auto 6px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--forest) 0 2px,
-    transparent 2px 3px,
-    var(--forest) 3px 4px,
-    transparent 4px 6px,
-    var(--forest) 6px 9px,
-    transparent 9px 10px,
-    var(--forest) 10px 11px,
-    transparent 11px 14px,
-    var(--forest) 14px 15px,
-    transparent 15px 17px
-  );
-}
-
-/* TEMPORARY while we choose: the look switch pinned to the bottom */
-.look-switch {
-  position: fixed;
-  left: 50%;
-  bottom: 16px;
-  z-index: 60;
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-  transform: translateX(-50%);
-  background: var(--forest);
-  border-radius: 999px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-}
-.look-switch button {
-  padding: 10px 16px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--cream);
-  font-family: "Jost", sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.look-switch button[aria-pressed="true"] {
-  background: var(--amber);
-  color: var(--forest);
 }
 
 /* The one job */
@@ -782,6 +639,51 @@ nav.nav-landing.nav-opaque {
 }
 
 /* ── TABLET + MOBILE ── */
+/* ── NICK & ALEX: a short nod on the dark background ── */
+.bl-story {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  background: var(--forest);
+}
+.bl-story-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  object-fit: cover;
+  object-position: center 40%;
+}
+.bl-story-text {
+  padding: var(--pad-v) var(--pad-x-wide);
+  align-self: center;
+  max-width: 720px;
+}
+.bl-story-text h2 {
+  font-family: "Crimson Text", serif;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--white);
+  margin-top: 16px;
+}
+.bl-story-text p:not(.section-eyebrow) {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: rgba(var(--cream-rgb), 0.78);
+  margin-top: 24px;
+}
+.bl-story-text blockquote {
+  font-family: "Crimson Text", serif;
+  font-style: italic;
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.4;
+  color: var(--amber-light);
+  margin-top: 28px;
+  padding-left: 22px;
+  border-left: 1px solid rgba(var(--cream-rgb), 0.25);
+}
+
 @media (max-width: 900px) {
   .bl-hero {
     min-height: 0;
@@ -816,6 +718,13 @@ nav.nav-landing.nav-opaque {
   }
   .bl-inside-list {
     grid-template-columns: 1fr 1fr;
+  }
+  .bl-story {
+    grid-template-columns: 1fr;
+  }
+  .bl-story-photo img {
+    min-height: 0;
+    height: 420px;
   }
 }
 
@@ -902,15 +811,11 @@ nav.nav-landing.nav-opaque {
   .rc-paper {
     padding: 12px 14px 10px;
   }
-  .ev[data-look="playful"] .rc-paper {
+  .ev .rc-paper {
     font-size: 16.5px;
   }
-  .ev[data-look="playful"] .rc-amt {
+  .ev .rc-amt {
     font-size: 25px;
-  }
-  .ev[data-look="real"] .rc-paper {
-    font-size: 12px;
-    padding: 12px 14px;
   }
   .gc-cta {
     margin-top: 10px;
@@ -921,5 +826,8 @@ nav.nav-landing.nav-opaque {
   }
   .bl-inside-list {
     grid-template-columns: 1fr;
+  }
+  .bl-story-photo img {
+    height: 360px;
   }
 }

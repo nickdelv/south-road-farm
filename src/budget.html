@@ -7,13 +7,15 @@ noindex: true
 landing: true
 # The worksheet's /copy link: opens Google's "Make a copy" page in a new tab.
 worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5CHYVfjjV-0Re8VzXR1g/copy"
+# The receipt's torn top and bottom edge: a zigzag, 5 wide and 8 deep.
+receiptEdge: "0,0 0,0 5,8 10,0 15,8 20,0 25,8 30,0 35,8 40,0 45,8 50,0 55,8 60,0 65,8 70,0 75,8 80,0 85,8 90,0 95,8 100,0 105,8 110,0 115,8 120,0 125,8 130,0 135,8 140,0 145,8 150,0 155,8 160,0 165,8 170,0 175,8 180,0 185,8 190,0 195,8 200,0 200,0"
 ---
 
 {% extends "layouts/base.html" %} {% block head %}
 <link rel="stylesheet" href="/css/budget.css?v=5" />
 <link
   rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Courier+Prime&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap"
 />
 {% endblock %} {% block body %}
 
@@ -40,7 +42,7 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
     </div>
 
     {%- set ev = budget.everything %}
-    <div class="gc ev" id="everything" data-look="playful">
+    <div class="gc ev" id="everything">
       <div class="gc-q">
         <div class="gc-guests-head">
           <label class="gc-label" for="ev-guests">How many guests?</label>
@@ -92,9 +94,7 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
         <p class="ev-how">Tap once: care less. Tap twice: skip it.</p>
       </div>
 
-      {#- The receipt. Its torn edges are a zigzag drawn once here. #} {%- set
-      zz %}0,0{% for x in range(0, 201, 5) %} {{ x }},{{ 8 if (x / 5) % 2 else 0
-      }}{% endfor %} 200,0{% endset %}
+      <!-- The receipt: tap a line once to care less, twice to skip it -->
       <div class="rc">
         <svg
           class="rc-edge rc-edge-top"
@@ -102,16 +102,9 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <polygon points="{{ zz }}" />
+          <polygon points="{{ receiptEdge }}" />
         </svg>
         <div class="rc-paper">
-          <p class="rc-head" aria-hidden="true">
-            South Road Farm<br />The real wedding budget<br /><span
-              id="rc-guests"
-              >{{ ev.guests.default }}</span
-            >
-            guests &middot; one day<br />Typical Maine prices
-          </p>
           <ul class="rc-lines">
             {%- for t in ev.tiles %}
             <li>
@@ -141,9 +134,6 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
                     />
                   </svg>
                 </span>
-                <span class="rc-sub" aria-hidden="true"
-                  ><span class="rc-sub-l"></span><span class="rc-sub-r"></span
-                ></span>
               </button>
             </li>
             {%- endfor %}
@@ -162,18 +152,10 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
               >
             </li>
           </ul>
-          <div class="rc-sum" aria-hidden="true">
-            <p><span>Everything</span><span id="rc-all"></span></p>
-            <p><span>Care less</span><span id="rc-less"></span></p>
-            <p><span>Skipped</span><span id="rc-skip"></span></p>
-          </div>
           <p class="rc-total" aria-hidden="true">
             <span class="rc-label">Total</span>
             <span class="rc-saved" id="rc-saved"></span>
             <span class="rc-amt" id="rc-amt">{{ ev.start }}</span>
-          </p>
-          <p class="rc-foot" aria-hidden="true">
-            <span class="rc-barcode"></span>Now make it yours
           </p>
         </div>
         <svg
@@ -182,7 +164,7 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <polygon points="{{ zz }}" />
+          <polygon points="{{ receiptEdge }}" />
         </svg>
       </div>
       <p class="ev-resetline">
@@ -212,12 +194,6 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
     </div>
   </div>
 </section>
-
-<!-- TEMPORARY while we choose a receipt look: remove before merging -->
-<div class="look-switch" role="group" aria-label="Receipt look">
-  <button type="button" data-look="playful">Playful</button>
-  <button type="button" data-look="real">Realistic</button>
-</div>
 
 <!-- WHAT'S INSIDE -->
 <section class="bl-why" id="why">
@@ -278,13 +254,6 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
       </p>
     </li>
     <li>
-      <h3>Nick &amp; Alex's wedding</h3>
-      <p>
-        Our real wedding from 2022: what we budgeted, what we spent, and our
-        bar, bottle by bottle. One example, not a target.
-      </p>
-    </li>
-    <li>
       <h3>Kinds of weddings</h3>
       <p>
         From just the two of you to a full weekend: what each kind of wedding
@@ -298,6 +267,13 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
         room to compare three more venues.
       </p>
     </li>
+    <li>
+      <h3>Nick &amp; Alex's wedding</h3>
+      <p>
+        Our real wedding from 2022: what we budgeted, what we spent, and our
+        bar, bottle by bottle. One example, not a target.
+      </p>
+    </li>
   </ol>
   <div class="bl-inside-cta fade-in">
     <a
@@ -308,13 +284,38 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
       >Get the worksheet</a
     >
     <button type="button" class="gc-share js-share">
-      Send it to your partner
+      Or send this page to your partner
     </button>
     <div class="ig-hint js-ig-hint" hidden>
       In Instagram? Tap &middot;&middot;&middot; at the top right and open this
       page in your browser first. Google needs to know it's you to make your
       copy.
     </div>
+  </div>
+</section>
+
+<!-- NICK & ALEX: a short nod, one example -->
+<section class="bl-story">
+  <div class="bl-story-photo">
+    <img
+      src="/assets/images/alex-nick-wedding-634.webp"
+      alt="Alex and Nick at the food truck window on their wedding night"
+      width="1800"
+      height="2700"
+      loading="lazy"
+    />
+  </div>
+  <div class="bl-story-text fade-in">
+    <p class="section-eyebrow">One real example</p>
+    <h2>Our wedding is in there too</h2>
+    <p>
+      Alex and I got married in 2022. Our real budget is in the worksheet, what
+      we planned and what we spent. One example, not a target.
+    </p>
+    <blockquote>
+      Would we spend it again? Yes. We'll never get all those people in one room
+      again.
+    </blockquote>
   </div>
 </section>
 
