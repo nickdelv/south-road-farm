@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """Export the /budget/ page's numbers from The Real Wedding Budget sheet.
 
-The page's gut check shows the same "usually $X to $Y" as the sheet's Start
-here tab. The sheet is the one source for that math. This script reads the
-"Your budget" tab and works out the typical total for every kind of wedding,
-venue and guest count, so the page only has to look a number up.
+The page starts with everything: the sheet's own example (a one-day wedding
+at another venue) with every usual line at a typical Maine price, grouped
+into tiles a couple can tap to "care less" (the line's low end, the sheet's
+column I) or skip. The sheet is the one source for that math. This script
+reads the "Your budget" tab and works out every tile's typical and low price
+at every guest count, so the page only has to look a number up.
 
 How to refresh (when prices change in the sheet):
   1. Dump the tab with the Google Sheets API, formulas included:
        spreadsheets.get(ranges=["'Your budget'!A1:AK80"], includeGridData=true,
                         fields=sheets.data.rowData.values.userEnteredValue)
   2. python3 scripts/budget-export.py <dump.json>
-  3. Spot-check a few couples against the sheet itself (on a copy, never the
-     original): the sheet's AJ10 "Typical" must match `typical` here.
+  3. Spot-check against the sheet itself (on a copy, never the original):
+     at 100 guests "everything" must match the sheet's example total on
+     "Your budget" (B10), and a care-less pick must match column D.
   4. Commit src/_data/budget.json.
 
 The script only knows the sheet's formulas as they are today. If a formula it
@@ -41,6 +44,29 @@ KIND_MAX_GUESTS = {1: 10, 2: 20, 4: 50}
 # ends, and bigger at 100 (the sheet's Kinds of weddings tab says 120 to 175).
 KIND_MIN_GUESTS = {3: 20, 4: 20, 5: 50, 6: 50, 7: 100}
 BAND = {"low": 0.8, "high": 1.2}
+
+# The page's "everything": the sheet's own example, a one-day wedding at
+# another venue, for 20 to 200 guests.
+EV_KIND = 5
+EV_GUESTS = (20, 200)
+# Tiles on the page, each from the sheet's categories (column R, the same
+# names as the Start here picks). Lines with no category, and the officiant,
+# make the one fixed amount: tips, insurance, the license, the officiant.
+TILES = [
+    ("venue", "Venue", ["Venue"]),
+    ("food", "Food", ["Food", "Dessert or cake"]),
+    ("drinks", "Drinks", ["Drinks"]),
+    ("rentals", "Tables and chairs", ["Rentals and linens"]),
+    ("flowers", "Flowers", ["Flowers"]),
+    ("photos", "Photos", ["Photography"]),
+    ("music", "Music", ["Music"]),
+    ("coordinator", "Coordinator", ["Planner or coordinator"]),
+    ("ready", "Getting ready", ["Dress", "Suit or tux", "Hair and makeup"]),
+    ("rings", "Rings", ["Wedding bands"]),
+    ("invites", "Invitations", ["Invitations"]),
+    ("welcome", "Welcome party", ["Welcome party"]),
+]
+FIXED_CATS = (None, "Officiant")
 
 
 def col_letter(i):
@@ -90,6 +116,9 @@ SPECIAL = {
     ("AA", "tent"): '=IF($AJ$1>120,"","Not needed at South Road Farm")',
     ("AE", "farm_else"): r"=IF\(\$AJ\$5=1,(\d+),(\d+)\)",  # regex
 }
+# N, the low price, is P with the low rate (column I) in place of AE.
+GENERIC_N = GENERIC["P"].replace("AE{r}", "I{r}")
+LOW_VENUE = r"=IF\(\$AJ\$4=4,(\d+),(\d+)\)"  # regex
 HELPERS = {
     "AJ6": 2,
     "AJ8": "=IF(OR(AJ4=1,AJ4=2,AJ4=4),4000,IF(AJ4=3,0,AJ7))",
@@ -121,10 +150,11 @@ def build_lines(cells):
         if p is None:
             continue  # a section bar or one of the couple's own blank lines
         norm = {c: (str(cells[f"{c}{r}"]).replace(f"{r}", "{r}") if f"{c}{r}" in cells else None)
-                for c in ["K", "L", "M", "P", "AA", "AB", "AE"]}
+                for c in ["K", "L", "M", "N", "P", "AA", "AB", "AE"]}
         line = {"row": r, "label": label, "type": cells.get(f"K{r}"), "rules": set()}
         line["flags"] = [int(cells.get(f"{c}{r}", 0) or 0) for c in KIND_COLS]
         line["base"] = float(cells.get(f"AG{r}", 0) or 0)
+        line["cat"] = cells.get(f"R{r}")
 
         # P: how the typical price is worked out
         pm = PCT.fullmatch(norm["P"])
@@ -189,6 +219,20 @@ def build_lines(cells):
             if not fe:
                 fail(f"Row {r} ({label}) column AE changed: {ae!r}.")
             line["rate"] = {"farm": float(fe.group(1)), "other": float(fe.group(2))}
+
+        # I: the low rate, and N: the low price built from it
+        lo = cells.get(f"I{r}")
+        if lo is None or isinstance(lo, (int, float)):
+            line["low"] = None if lo is None else float(lo)
+        else:
+            lm = re.fullmatch(LOW_VENUE, str(lo))
+            if not lm:
+                fail(f"Row {r} ({label}) column I changed: {lo!r}.")
+            line["low"] = {"micro": float(lm.group(1)), "other": float(lm.group(2))}
+        if line["calc"] == "pct":
+            line["n_ok"] = norm["N"] == f"=I{{r}}*N{line['of_row']}"
+        else:
+            line["n_ok"] = norm["N"] == GENERIC_N
         lines.append(line)
     return lines, weekend_fee, drinks
 
@@ -250,6 +294,88 @@ def typical(lines, kind, farm, g, drinks):
     return round(total, 2)
 
 
+def round10(x):
+    """The sheet's ROUND(x, -1) on "Your estimate": half away from zero."""
+    return int(x / 10 + 0.5) * 10
+
+
+def everything(lines, g, drinks):
+    """Every line on for the sheet's example at g guests, as
+    (line, typical, low), each rounded the way column D rounds it."""
+    P, N, out = {}, {}, []
+    for ln in lines:
+        rate, low = ln["rate"], ln["low"]
+        if rate == "venue":
+            rate = 3500 if EV_KIND == 4 else 6500
+        elif isinstance(rate, dict):
+            rate = rate["other"]
+        if isinstance(low, dict):
+            low = low["micro"] if EV_KIND == 4 else low["other"]
+
+        def price(x, of):
+            if x is None:
+                return None
+            if ln["calc"] == "pct":
+                b = of.get(ln["of_row"])
+                return None if b is None else x * b
+            if ln["calc"] == "brunch" or ln["type"] == "guest":
+                return x * g
+            if ln["type"] == "base_guest":
+                return ln["base"] + x * g
+            return x
+
+        p = price(rate, P)
+        n = price(low, N)
+        P[ln["row"]] = p
+        N[ln["row"]] = p if n is None else n
+
+        on = ln["flags"][EV_KIND - 1] == 1
+        m = True
+        if ln.get("drinks") == "byo":
+            m = drinks == "Bring our own alcohol"
+        elif ln.get("drinks") == "venue_bar":
+            m = drinks == "The venue's bar"
+        if on and m and isinstance(p, (int, float)):
+            if not ln["n_ok"]:
+                fail(f"Row {ln['row']} ({ln['label']}) column N has a formula the page doesn't know.")
+            out.append((ln, round10(p), round10(N[ln["row"]])))
+    return out
+
+
+def everything_tiles(lines, drinks):
+    gs = list(range(EV_GUESTS[0], EV_GUESTS[1] + 1))
+    per_g = [everything(lines, g, drinks) for g in gs]
+    where = {cat: tid for tid, _, cats in TILES for cat in cats}
+    for ln, _, _ in per_g[0]:
+        if ln["cat"] not in where and ln["cat"] not in FIXED_CATS:
+            fail(f"Row {ln['row']} ({ln['label']}) has category {ln['cat']!r}, which no tile on the page shows.")
+
+    def series(pick, which):
+        vals = [sum(x[which] for x in rows if pick(x[0]["cat"])) for rows in per_g]
+        return vals[0] if len(set(vals)) == 1 else vals
+
+    def money(v):
+        return f"${v:,}"
+
+    start = 100 - EV_GUESTS[0]
+    tiles = []
+    for tid, label, cats in TILES:
+        typ = series(lambda c, cats=cats: c in cats, 1)
+        low = series(lambda c, cats=cats: c in cats, 2)
+        at = typ if isinstance(typ, int) else typ[start]
+        tiles.append({"id": tid, "label": label, "typical": typ, "low": low, "start": money(at)})
+    fixed = series(lambda c: c in FIXED_CATS, 1)
+    fixed_at = fixed if isinstance(fixed, int) else fixed[start]
+    total = sum(t["typical"] if isinstance(t["typical"], int) else t["typical"][start] for t in tiles) + fixed_at
+    return {
+        "guests": {"min": EV_GUESTS[0], "max": EV_GUESTS[1], "default": 100},
+        "tiles": tiles,
+        "fixed": {"typical": fixed, "start": money(fixed_at)},
+        "start": money(total),
+        "startTotal": total,
+    }
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -267,62 +393,29 @@ def main():
                 typical(lines, k, farm, g, drinks) for g in range(GUESTS_MIN, GUESTS_MAX[venue] + 1)
             ]
 
-    # The page's opening state, rendered into the HTML so it reads right
-    # before (or without) JavaScript. Same rounding as the sheet's C79.
-    dk = kinds.index("A one-day wedding") + 1
-    t = table["other"][str(dk)][100 - GUESTS_MIN]
-    places = -2 if t < 10000 else -3
-
-    def sheet_round(x, p):  # Sheets ROUND: half away from zero
-        f = 10 ** -p
-        return int(x / f + 0.5) * f
-
-    lo = sheet_round(sheet_round(BAND["low"] * t, -2), places)
-    hi = sheet_round(sheet_round(BAND["high"] * t, -2), places)
-
+    ev = everything_tiles(lines, drinks)
     out = {
         "_about": "Made by scripts/budget-export.py from the Your budget tab of The Real Wedding Budget sheet. "
-        "Do not edit by hand. typical[kind][guests - guests.min] is the sheet's Typical (AJ10) for "
-        "another venue, venue included. farm holds the facts for the page's South Road Farm note.",
+        "Do not edit by hand. everything.tiles[].typical and .low are the sheet's Your estimate (column D) "
+        "for its own example, a one-day wedding at another venue, at typical prices and with the tile's "
+        "categories picked as 'What we care less about'. A single number means it doesn't change with guests; "
+        "a list is [guests - everything.guests.min].",
         "exported": date.today().isoformat(),
         "drinks": drinks,
-        "band": BAND,
-        "kinds": [
-            {
-                "id": i + 1,
-                "name": name,
-                "minGuests": KIND_MIN_GUESTS.get(i + 1, GUESTS_MIN),
-                "maxGuests": KIND_MAX_GUESTS.get(i + 1),
-            }
-            for i, name in enumerate(kinds)
-        ],
-        "guests": {"min": GUESTS_MIN, "max": GUESTS_MAX["other"], "default": 100},
-        "default": {"kind": dk, "guests": 100},
-        "defaultResult": {
-            "setup": f"{kinds[dk - 1]} · 100 guests",
-            "range": f"${lo:,} to ${hi:,}",
-        },
-        # South Road Farm note: shown for a micro wedding and the weekend kinds only
-        "farm": {
-            "byKind": {"4": "micro", "5": "weekend", "6": "weekend", "7": "weekend"},
-            "microPrice": 4000,
-            "weekend": weekend_fee,
-            "seatedDinner": 120,
-            "maxGuests": GUESTS_MAX["farm"],
-        },
-        "typical": table["other"],
+        "everything": ev,
     }
     OUT.write_text(json.dumps(out, separators=(",", ":")) + "\n")
     print(f"Wrote {OUT} ({OUT.stat().st_size:,} bytes), {len(lines)} priced lines, drinks: {drinks}.")
-    # A few couples to check against the sheet (farm totals include the fee here).
-    fee = weekend_fee["price"] if date.today() <= date.fromisoformat(weekend_fee["through"]) else weekend_fee["after"]
-    for k, venue, g in [(5, "other", 100), (6, "farm", 100), (6, "farm", 130), (4, "farm", 50),
-                        (4, "other", 50), (7, "other", 175), (1, "other", 2), (3, "other", 90)]:
-        t = table[venue][str(k)][g - GUESTS_MIN]
-        if venue == "farm":
-            t += fee if out["farm"]["byKind"][str(k)] == "weekend" else out["farm"]["microPrice"]
-        print(f"  {kinds[k - 1]}, {venue}, {g} guests: typical {t:,.2f}")
-
+    sheet = typical(lines, EV_KIND, False, 100, drinks)
+    print(f"  Everything at 100 guests: {ev['start']} (the sheet's example total: ${sheet:,.0f}).")
+    if abs(ev["startTotal"] - sheet) > 10 * len(lines):
+        fail(f"Everything at 100 guests is {ev['start']}, but the sheet's example is ${sheet:,.0f}.")
+    i = 100 - EV_GUESTS[0]
+    for t in ev["tiles"]:
+        typ = t["typical"] if isinstance(t["typical"], int) else t["typical"][i]
+        low = t["low"] if isinstance(t["low"], int) else t["low"][i]
+        print(f"    {t['label']}: {typ:,} typical, {low:,} if you care less")
+    print(f"    Easy to forget: {ev['fixed']['start']}")
 
 if __name__ == "__main__":
     main()
