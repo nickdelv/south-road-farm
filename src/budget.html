@@ -7,10 +7,16 @@ noindex: true
 landing: true
 # The worksheet's /copy link: opens Google's "Make a copy" page in a new tab.
 worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5CHYVfjjV-0Re8VzXR1g/copy"
+# The receipt's torn top and bottom edge: a zigzag, 5 wide and 8 deep.
+receiptEdge: "0,0 0,0 5,8 10,0 15,8 20,0 25,8 30,0 35,8 40,0 45,8 50,0 55,8 60,0 65,8 70,0 75,8 80,0 85,8 90,0 95,8 100,0 105,8 110,0 115,8 120,0 125,8 130,0 135,8 140,0 145,8 150,0 155,8 160,0 165,8 170,0 175,8 180,0 185,8 190,0 195,8 200,0 200,0"
 ---
 
 {% extends "layouts/base.html" %} {% block head %}
-<link rel="stylesheet" href="/css/budget.css?v=4" />
+<link rel="stylesheet" href="/css/budget.css?v=5" />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap"
+/>
 {% endblock %} {% block body %}
 
 <!-- HERO: the promise, everything a wedding can cost, the worksheet -->
@@ -75,36 +81,93 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
       </div>
 
       <div class="ev-total">
-        <p class="ev-label" id="ev-label">
-          Everything, at typical Maine prices
-        </p>
+        <p class="ev-label" id="ev-label">Everything included</p>
         <p class="ev-amount" id="ev-amount">{{ ev.start }}</p>
         <p class="ev-was" id="ev-was">
-          A one-day wedding with every usual piece.
+          A one-day wedding at typical Maine prices.
         </p>
       </div>
       <p class="ev-sr" id="ev-status" aria-live="polite"></p>
 
-      <p class="ev-how">Tap what you care less about. Tap again to skip it.</p>
-      <ul class="ev-tiles">
-        {%- for t in ev.tiles %}
-        <li>
-          <button
-            type="button"
-            class="ev-tile"
-            data-tile="{{ t.id }}"
-            data-state="0"
-          >
-            <span class="ev-name">{{ t.label }}</span>
-            <span class="ev-price">{{ t.start }}</span>
-            <span class="ev-tag"></span>
-          </button>
-        </li>
-        {%- endfor %}
-      </ul>
-      <p class="ev-fixed">
-        Also in there: <span id="ev-fixed">{{ ev.fixed.start }}</span> for tips,
-        insurance, the license and the officiant.
+      <div class="ev-make">
+        <p class="ev-make-h">Make it yours</p>
+        <p class="ev-how">Tap once: care less. Tap twice: skip it.</p>
+      </div>
+
+      <!-- The receipt: tap a line once to care less, twice to skip it -->
+      <div class="rc">
+        <svg
+          class="rc-edge rc-edge-top"
+          viewBox="0 0 200 8"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <polygon points="{{ receiptEdge }}" />
+        </svg>
+        <div class="rc-paper">
+          <ul class="rc-lines">
+            {%- for t in ev.tiles %}
+            <li>
+              <button
+                type="button"
+                class="rc-line"
+                data-tile="{{ t.id }}"
+                data-state="0"
+              >
+                <span class="rc-row">
+                  <span class="rc-name">{{ t.label }}</span>
+                  <span class="rc-note" aria-hidden="true">care less</span>
+                  <span class="rc-dots" aria-hidden="true"></span>
+                  <span class="rc-price"
+                    ><span class="rc-old"></span
+                    ><span class="rc-now">{{ t.start }}</span></span
+                  >
+                  <svg
+                    class="rc-scribble"
+                    viewBox="0 0 400 20"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      pathLength="1"
+                      d="M2 12 C 50 4, 90 18, 140 10 S 230 4, 280 12 S 360 17, 398 7"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </li>
+            {%- endfor %}
+            <li class="rc-fixed">
+              <span class="rc-row">
+                <span class="rc-name">Easy to forget</span>
+                <span class="rc-dots" aria-hidden="true"></span>
+                <span class="rc-price"
+                  ><span class="rc-now" id="rc-fixed"
+                    >{{ ev.fixed.start }}</span
+                  ></span
+                >
+              </span>
+              <span class="rc-sub"
+                >Tips, insurance, the license and the officiant</span
+              >
+            </li>
+          </ul>
+          <p class="rc-total" aria-hidden="true">
+            <span class="rc-label">Total</span>
+            <span class="rc-saved" id="rc-saved"></span>
+            <span class="rc-amt" id="rc-amt">{{ ev.start }}</span>
+          </p>
+        </div>
+        <svg
+          class="rc-edge"
+          viewBox="0 0 200 8"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <polygon points="{{ receiptEdge }}" />
+        </svg>
+      </div>
+      <p class="ev-resetline">
         <button type="button" class="ev-reset" id="ev-reset" hidden>
           Put everything back
         </button>
@@ -122,11 +185,10 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
         this page in your browser first. Google needs to know it's you to make
         your copy.
       </div>
-      <p class="gc-sub">
-        Free. Google makes you your own copy. Then tap Share in the sheet and
-        add your partner.
+      <p class="gc-sub">Free. You get your own copy in Google Sheets.</p>
+      <p class="gc-sub gc-sub-share">
         <button type="button" class="gc-share js-share">
-          Send it to your partner
+          Or send this page to your partner
         </button>
       </p>
     </div>
@@ -192,13 +254,6 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
       </p>
     </li>
     <li>
-      <h3>Nick &amp; Alex's wedding</h3>
-      <p>
-        Our real wedding from 2022: what we budgeted, what we spent, and our
-        bar, bottle by bottle. One example, not a target.
-      </p>
-    </li>
-    <li>
       <h3>Kinds of weddings</h3>
       <p>
         From just the two of you to a full weekend: what each kind of wedding
@@ -212,6 +267,13 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
         room to compare three more venues.
       </p>
     </li>
+    <li>
+      <h3>Nick &amp; Alex's wedding</h3>
+      <p>
+        Our real wedding from 2022: what we budgeted, what we spent, and our
+        bar, bottle by bottle. One example, not a target.
+      </p>
+    </li>
   </ol>
   <div class="bl-inside-cta fade-in">
     <a
@@ -222,13 +284,38 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
       >Get the worksheet</a
     >
     <button type="button" class="gc-share js-share">
-      Send it to your partner
+      Or send this page to your partner
     </button>
     <div class="ig-hint js-ig-hint" hidden>
       In Instagram? Tap &middot;&middot;&middot; at the top right and open this
       page in your browser first. Google needs to know it's you to make your
       copy.
     </div>
+  </div>
+</section>
+
+<!-- NICK & ALEX: a short nod, one example -->
+<section class="bl-story">
+  <div class="bl-story-photo">
+    <img
+      src="/assets/images/alex-nick-wedding-634.webp"
+      alt="Alex and Nick at the food truck window on their wedding night"
+      width="1800"
+      height="2700"
+      loading="lazy"
+    />
+  </div>
+  <div class="bl-story-text fade-in">
+    <p class="section-eyebrow">One real example</p>
+    <h2>Our wedding is in there too</h2>
+    <p>
+      Alex and I got married in 2022. Our real budget is in the worksheet, what
+      we planned and what we spent. One example, not a target.
+    </p>
+    <blockquote>
+      Would we spend it again? Yes. We'll never get all those people in one room
+      again.
+    </blockquote>
   </div>
 </section>
 
@@ -247,5 +334,5 @@ worksheetUrl: "https://docs.google.com/spreadsheets/d/1_AqNN6IQtv9w2qgDTx1R-0-5C
   {{ budget | dump | safe }}
 </script>
 {% endblock %} {% block scripts %}
-<script defer src="/js/budget.js?v=6"></script>
+<script defer src="/js/budget.js?v=7"></script>
 {% endblock %}

@@ -1,8 +1,8 @@
 // /budget/ "everything" card. The numbers come from src/_data/budget.json,
-// made from the worksheet by scripts/budget-export.py: every tile's typical
+// made from the worksheet by scripts/budget-export.py: every line's typical
 // and "care less" (low end) price at every guest count, already rounded the
 // way the worksheet's "Your estimate" column rounds them. This file only adds
-// them up. Each tap goes: in, care less, skipped, back in.
+// them up. Each tap on a receipt line goes: in, care less, skipped, back in.
 (function () {
   var dataEl = document.getElementById("budget-data");
   var box = document.getElementById("everything");
@@ -15,15 +15,16 @@
   var amountEl = document.getElementById("ev-amount");
   var wasEl = document.getElementById("ev-was");
   var statusEl = document.getElementById("ev-status");
-  var fixedEl = document.getElementById("ev-fixed");
   var resetBtn = document.getElementById("ev-reset");
-  var tileEls = box.querySelectorAll(".ev-tile");
+  var tileEls = box.querySelectorAll(".rc-line");
+  function $(id) {
+    return document.getElementById(id);
+  }
 
   var TILE = {};
   E.tiles.forEach(function (t) {
     TILE[t.id] = t;
   });
-  var TAG = ["", "Care less", "Skipped"];
   var NEXT = ["Tap to care less", "Tap to skip", "Tap to put it back"];
   var state = {}; // tile id: 0 in, 1 care less, 2 skipped
   var shown = E.startTotal; // what the big number reads right now
@@ -84,15 +85,15 @@
       var t = TILE[el.getAttribute("data-tile")];
       var s = state[t.id] || 0;
       var typical = at(t.typical, g);
-      var now = s === 0 ? typical : s === 1 ? at(t.low, g) : 0;
+      var low = at(t.low, g);
+      var now = s === 0 ? typical : s === 1 ? low : 0;
       all += typical;
       yours += now;
       if (s) changed = true;
       el.setAttribute("data-state", s);
-      el.querySelector(".ev-price").textContent = money(
-        s === 2 ? typical : now
-      );
-      el.querySelector(".ev-tag").textContent = TAG[s];
+      // Care less: the lower price is written in next to the old one
+      el.querySelector(".rc-now").textContent = money(s === 1 ? low : typical);
+      el.querySelector(".rc-old").textContent = s === 1 ? money(typical) : "";
       el.setAttribute(
         "aria-label",
         t.label +
@@ -104,13 +105,15 @@
       );
     });
 
-    fixedEl.textContent = money(fixed);
-    labelEl.textContent = changed
-      ? "Yours so far"
-      : "Everything, at typical Maine prices";
+    $("rc-fixed").textContent = money(fixed);
+    $("rc-amt").textContent = money(yours);
+    $("rc-saved").textContent =
+      yours < all ? "took out " + money(all - yours) : "";
+
+    labelEl.textContent = changed ? "Yours so far" : "Everything included";
     wasEl.textContent = changed
-      ? "Everything was " + money(all) + "."
-      : "A one-day wedding with every usual piece.";
+      ? "With everything: " + money(all) + "."
+      : "A one-day wedding at typical Maine prices.";
     resetBtn.hidden = !changed;
     statusEl.textContent =
       (changed ? "Yours so far: " : "Everything: ") + money(yours);
@@ -140,6 +143,7 @@
       render();
     });
   });
+
   render();
 
   function track(name) {

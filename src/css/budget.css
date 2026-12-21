@@ -132,7 +132,7 @@ nav.nav-landing.nav-opaque {
   margin-bottom: 8px;
   padding: 0;
 }
-.ev-tile:focus-visible,
+.rc-line:focus-visible,
 .ev-reset:focus-visible,
 .gc-step:focus-visible,
 .gc input[type="range"]:focus-visible {
@@ -260,89 +260,110 @@ nav.nav-landing.nav-opaque {
   white-space: nowrap;
 }
 
-/* The tiles: in, care less, skipped */
+/* Make it yours: the heading over the receipt */
+.ev-make {
+  margin-top: 22px;
+}
+.ev-make-h {
+  font-family: "Crimson Text", serif;
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--forest);
+}
 .ev-how {
   font-size: 13px;
   color: var(--forest-ui);
-  margin-top: 16px;
+  margin-top: 3px;
 }
-.ev-tiles {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: 6px;
-  margin-top: 10px;
+
+/* The receipt: a slip of paper. Every line is in, care less (the lower
+   price written in by hand) or skipped (scribbled out). */
+.ev {
+  --amber-rgb: 196, 154, 90; /* shared.css has no triplet for --amber */
+  --ink-amber: #a8782f; /* handwriting: amber dark enough to read on paper */
 }
-.ev-tile {
+.rc {
+  margin-top: 14px;
+  filter: drop-shadow(0 2px 6px rgba(var(--forest-rgb), 0.14));
+}
+.rc-edge {
+  display: block;
   width: 100%;
-  height: 100%;
-  min-height: 74px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
-  padding: 9px 10px 8px;
+  height: 8px;
+  fill: var(--white);
+}
+.rc-edge-top {
+  transform: scaleY(-1);
+}
+.rc-paper {
   background: var(--white);
-  border: 1px solid rgba(var(--forest-rgb), 0.16);
+  padding: 14px 18px 12px;
   color: var(--forest);
-  font-family: "Jost", sans-serif;
+}
+.rc-lines {
+  list-style: none;
+}
+.rc-line {
+  display: block;
+  width: 100%;
+  padding: 6px 4px;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
   text-align: left;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
-    background 0.2s,
-    border-color 0.2s,
-    opacity 0.2s,
-    transform 0.1s;
+    color 0.25s,
+    background 0.2s;
 }
-.ev-tile:hover {
-  border-color: var(--forest);
+.rc-line:hover {
+  background: rgba(var(--amber-rgb), 0.08);
 }
-.ev-tile:active {
-  transform: scale(0.97);
+.rc-line:active {
+  background: rgba(var(--amber-rgb), 0.18);
 }
-.ev-name {
-  font-size: 12px;
-  line-height: 1.25;
-  color: var(--forest-ui);
+.rc-row {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
 }
-.ev-price {
-  font-family: "Crimson Text", serif;
-  font-size: 20px;
-  line-height: 1.1;
-  margin-top: auto;
+.rc-dots {
+  flex: 1;
+  min-width: 12px;
+  border-bottom: 1.5px dotted rgba(var(--forest-rgb), 0.3);
+  transform: translateY(-5px);
 }
-.ev-tag {
-  min-height: 13px;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  line-height: 13px;
-  text-transform: uppercase;
-  color: var(--amber);
+.rc-price {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
-.ev-tile[data-state="1"] {
-  background: rgba(var(--amber-rgb), 0.12);
-  border-color: var(--amber);
+.rc-old:empty {
+  display: none;
 }
-.ev-tile[data-state="2"] {
-  background: transparent;
-  border-style: dashed;
-  opacity: 0.55;
+.rc-fixed {
+  padding: 6px 4px 2px;
 }
-.ev-tile[data-state="2"] .ev-price {
-  text-decoration: line-through;
-  text-decoration-thickness: 1px;
+.rc-total {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
 }
-.ev-tile[data-state="2"] .ev-tag {
-  color: var(--stone);
+.rc-amt {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
 }
-.ev-fixed {
+.ev-resetline {
   font-size: 13px;
-  line-height: 1.55;
-  color: var(--stone);
-  margin-top: 12px;
+  text-align: center;
+  margin-top: 8px;
+}
+.ev-resetline:has(.ev-reset[hidden]) {
+  display: none;
 }
 .ev-reset {
   font: inherit;
@@ -350,11 +371,99 @@ nav.nav-landing.nav-opaque {
   background: none;
   border: 0;
   padding: 0;
-  margin-left: 4px;
   text-decoration: underline;
   text-decoration-color: var(--amber);
   text-underline-offset: 4px;
   cursor: pointer;
+}
+
+.ev .rc {
+  transform: rotate(-0.8deg);
+}
+.ev .rc-paper {
+  font-family: "Crimson Text", serif;
+  font-size: 18px;
+}
+.ev .rc-note {
+  font-family: "Caveat", cursive;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--ink-amber);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.ev .rc-line[data-state="1"] .rc-note {
+  opacity: 1;
+}
+.ev .rc-old {
+  font-size: 14px;
+  color: var(--stone);
+  text-decoration: line-through;
+  text-decoration-color: var(--amber);
+  text-decoration-thickness: 2px;
+  margin-right: 6px;
+}
+.ev .rc-line[data-state="1"] .rc-now {
+  display: inline-block;
+  font-family: "Caveat", cursive;
+  font-size: 23px;
+  line-height: 1;
+  color: var(--ink-amber);
+  transform: rotate(-5deg);
+}
+.ev .rc-scribble {
+  display: block;
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  width: calc(100% + 12px);
+  height: 18px;
+  margin-top: -8px;
+  overflow: visible;
+  pointer-events: none;
+}
+.ev .rc-scribble path {
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0; /* a round cap still shows a dot when nothing is drawn */
+  transition: stroke-dashoffset 0.4s ease;
+}
+.ev .rc-line[data-state="2"] .rc-scribble path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+.ev .rc-line[data-state="2"] {
+  color: #9a947f;
+}
+.ev .rc-fixed .rc-sub {
+  font-family: "Jost", sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--stone);
+}
+.ev .rc-total {
+  border-top: 1.5px solid var(--forest);
+  margin-top: 8px;
+  padding-top: 10px;
+}
+.ev .rc-label {
+  font-size: 20px;
+}
+.ev .rc-saved {
+  font-family: "Caveat", cursive;
+  font-size: 19px;
+  line-height: 1;
+  color: var(--ink-amber);
+}
+.ev .rc-amt {
+  font-size: 28px;
+  line-height: 1.1;
+  background: rgba(var(--amber-rgb), 0.3);
+  padding: 0 6px;
 }
 
 /* The one job */
@@ -530,6 +639,51 @@ nav.nav-landing.nav-opaque {
 }
 
 /* ── TABLET + MOBILE ── */
+/* ── NICK & ALEX: a short nod on the dark background ── */
+.bl-story {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  background: var(--forest);
+}
+.bl-story-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  object-fit: cover;
+  object-position: center 40%;
+}
+.bl-story-text {
+  padding: var(--pad-v) var(--pad-x-wide);
+  align-self: center;
+  max-width: 720px;
+}
+.bl-story-text h2 {
+  font-family: "Crimson Text", serif;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--white);
+  margin-top: 16px;
+}
+.bl-story-text p:not(.section-eyebrow) {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: rgba(var(--cream-rgb), 0.78);
+  margin-top: 24px;
+}
+.bl-story-text blockquote {
+  font-family: "Crimson Text", serif;
+  font-style: italic;
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.4;
+  color: var(--amber-light);
+  margin-top: 28px;
+  padding-left: 22px;
+  border-left: 1px solid rgba(var(--cream-rgb), 0.25);
+}
+
 @media (max-width: 900px) {
   .bl-hero {
     min-height: 0;
@@ -564,6 +718,13 @@ nav.nav-landing.nav-opaque {
   }
   .bl-inside-list {
     grid-template-columns: 1fr 1fr;
+  }
+  .bl-story {
+    grid-template-columns: 1fr;
+  }
+  .bl-story-photo img {
+    min-height: 0;
+    height: 420px;
   }
 }
 
@@ -638,33 +799,23 @@ nav.nav-landing.nav-opaque {
     margin-top: 2px;
   }
   .ev-was,
-  .ev-how,
-  .ev-fixed {
+  .ev-how {
     font-size: 12.5px;
   }
-  .ev-how {
-    margin-top: 10px;
+  .ev-make {
+    margin-top: 14px;
   }
-  .ev-tiles {
-    gap: 5px;
-    margin-top: 8px;
+  .ev-make-h {
+    font-size: 21px;
   }
-  .ev-tile {
-    min-height: 68px;
-    padding: 7px 8px 6px;
+  .rc-paper {
+    padding: 12px 14px 10px;
   }
-  .ev-name {
-    font-size: 11.5px;
+  .ev .rc-paper {
+    font-size: 16.5px;
   }
-  .ev-price {
-    font-size: 18px;
-  }
-  .ev-tag {
-    font-size: 9px;
-    letter-spacing: 0.08em;
-  }
-  .ev-fixed {
-    margin-top: 8px;
+  .ev .rc-amt {
+    font-size: 25px;
   }
   .gc-cta {
     margin-top: 10px;
@@ -675,5 +826,8 @@ nav.nav-landing.nav-opaque {
   }
   .bl-inside-list {
     grid-template-columns: 1fr;
+  }
+  .bl-story-photo img {
+    height: 360px;
   }
 }
