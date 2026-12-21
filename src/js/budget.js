@@ -1,160 +1,142 @@
-// /budget/ gut check. The numbers come from src/_data/budget.json, made from
-// the worksheet by scripts/budget-export.py. This file only looks them up and
-// rounds them the way the worksheet's Start here tab does.
+// /budget/ "everything" card. The numbers come from src/_data/budget.json,
+// made from the worksheet by scripts/budget-export.py: every tile's typical
+// and "care less" (low end) price at every guest count, already rounded the
+// way the worksheet's "Your estimate" column rounds them. This file only adds
+// them up. Each tap goes: in, care less, skipped, back in.
 (function () {
   var dataEl = document.getElementById("budget-data");
-  var form = document.getElementById("gut-check");
-  if (!dataEl || !form) return;
-  var D = JSON.parse(dataEl.textContent);
+  var box = document.getElementById("everything");
+  if (!dataEl || !box) return;
+  var E = JSON.parse(dataEl.textContent).everything;
 
-  var kindSel = document.getElementById("gc-kind");
-  var guests = document.getElementById("gc-guests");
-  var guestsOut = document.getElementById("gc-guests-out");
-  var setupEl = document.getElementById("gc-setup");
-  var rangeEl = document.getElementById("gc-range");
-  var extraEl = document.getElementById("gc-extra");
-  var farmEl = document.getElementById("gc-farm");
-  var wanted = +guests.value; // the guest count they picked
+  var guests = document.getElementById("ev-guests");
+  var guestsOut = document.getElementById("ev-guests-out");
+  var labelEl = document.getElementById("ev-label");
+  var amountEl = document.getElementById("ev-amount");
+  var wasEl = document.getElementById("ev-was");
+  var statusEl = document.getElementById("ev-status");
+  var fixedEl = document.getElementById("ev-fixed");
+  var resetBtn = document.getElementById("ev-reset");
+  var tileEls = box.querySelectorAll(".ev-tile");
 
-  var BACKYARD = "Backyard or family land";
-  var KIND_NOTES = {
-    "Just the two of you":
-      "Just the two of you usually means 10 guests or fewer.",
-    "An elopement": "Most elopements have 20 guests or fewer.",
-    "A micro wedding": "Micro weddings are 50 guests or fewer.",
-  };
-  // At a kind's smallest count: the kind that fits a smaller wedding better
-  var KIND_MIN_NOTES = {
-    "Backyard or family land":
-      "Fewer than 20 guests? An elopement fits better.",
-    "A micro wedding": "Fewer than 20 guests? An elopement fits better.",
-    "A one-day wedding": "Fewer than 50 guests? A micro wedding fits better.",
-    "A full weekend wedding":
-      "Fewer than 50 guests? A micro wedding fits better.",
-    "Bigger and more designed":
-      "Fewer than 100 guests? A one-day or weekend wedding fits better.",
-  };
+  var TILE = {};
+  E.tiles.forEach(function (t) {
+    TILE[t.id] = t;
+  });
+  var TAG = ["", "Care less", "Skipped"];
+  var NEXT = ["Tap to care less", "Tap to skip", "Tap to put it back"];
+  var state = {}; // tile id: 0 in, 1 care less, 2 skipped
+  var shown = E.startTotal; // what the big number reads right now
+  var played = false;
+  var reduceMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function money(n) {
     return "$" + Math.round(n).toLocaleString("en-US");
   }
-  // Sheets ROUND(x, -places): half away from zero (x is never negative here)
-  function round(x, places) {
-    var f = Math.pow(10, places);
-    return Math.round(x / f) * f;
-  }
-  function todayIso() {
-    var d = new Date();
-    var p = function (n) {
-      return (n < 10 ? "0" : "") + n;
-    };
-    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
-  }
-  function longDate(iso) {
-    return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", {
-      month: "long",
-      day: "numeric",
-      year: "numeric",
-      timeZone: "UTC",
-    });
+  // A tile price: one number if it doesn't change with guests, else a list
+  function at(v, g) {
+    return typeof v === "number" ? v : v[g - E.guests.min];
   }
 
-  function kindName(id) {
-    return D.kinds[id - 1].name;
-  }
-  function minGuests(kindId) {
-    return Math.max(D.guests.min, D.kinds[kindId - 1].minGuests || 0);
-  }
-  function maxGuests(kindId) {
-    var k = D.kinds[kindId - 1].maxGuests;
-    return k ? Math.min(D.guests.max, k) : D.guests.max;
-  }
-
-  // The South Road Farm note: a micro wedding and the weekend kinds only
-  function farmNote(kindId, g) {
-    var F = D.farm;
-    var type = F.byKind[String(kindId)];
-    if (!type) return "";
-    if (type === "micro") {
-      return (
-        "At South Road Farm: a midweek micro wedding, up to 50 guests, is " +
-        money(F.microPrice) +
-        " for the venue, tax included. The farm noon to 9 pm, the farmhouse noon to noon."
-      );
+  // The big number counts to its new value instead of jumping
+  var frame = null;
+  function countTo(target) {
+    if (frame) cancelAnimationFrame(frame);
+    var from = shown;
+    if (reduceMotion || from === target) {
+      shown = target;
+      amountEl.textContent = money(target);
+      return;
     }
-    var w = F.weekend;
-    var price =
-      todayIso() <= w.through
-        ? money(w.price) +
-          " if you book by " +
-          longDate(w.through) +
-          ", then " +
-          money(w.after)
-        : money(w.after);
-    var note =
-      "At South Road Farm, the venue is the whole weekend, Friday noon to Sunday noon, with the farmhouse: " +
-      price +
-      ", tax included.";
-    if (g > F.maxGuests) {
-      note += " South Road Farm holds up to " + F.maxGuests + " guests.";
-    } else if (g > F.seatedDinner) {
-      note +=
-        " At the farm, dinner for more than " +
-        F.seatedDinner +
-        " goes in a tent.";
+    var t0 = null;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / 450);
+      var eased = 1 - Math.pow(1 - p, 3);
+      shown = from + (target - from) * eased;
+      amountEl.textContent = money(Math.round(shown / 10) * 10);
+      if (p < 1) {
+        frame = requestAnimationFrame(step);
+      } else {
+        shown = target;
+        amountEl.textContent = money(target);
+        frame = null;
+      }
     }
-    return note;
+    frame = requestAnimationFrame(step);
   }
 
   function render() {
-    var k = +kindSel.value;
-    var name = kindName(k);
-
-    // Each kind has its own guest range. Switching to a kind moves the count
-    // into its range; switching back restores the number they picked.
-    var min = minGuests(k);
-    var max = maxGuests(k);
-    var g = Math.max(min, Math.min(wanted, max));
-    guests.min = min;
-    guests.max = max;
-    guests.value = g;
+    var g = +guests.value;
     guestsOut.textContent = g;
-    guests.style.setProperty("--fill", ((g - min) / (max - min)) * 100 + "%");
+    guests.style.setProperty(
+      "--fill",
+      ((g - E.guests.min) / (E.guests.max - E.guests.min)) * 100 + "%"
+    );
 
-    var typical = D.typical[String(k)][g - D.guests.min];
-
-    var places = typical < 10000 ? 2 : 3;
-    var lo = round(round(D.band.low * typical, 2), places);
-    var hi = round(round(D.band.high * typical, 2), places);
-
-    setupEl.textContent = name + " · " + g + " guests";
-    rangeEl.textContent = money(lo) + " to " + money(hi);
-
-    var notes = [];
-    if (KIND_NOTES[name] && g === max) notes.push(KIND_NOTES[name]);
-    if (KIND_MIN_NOTES[name] && g === min) notes.push(KIND_MIN_NOTES[name]);
-    if (name === BACKYARD) {
-      notes.push(
-        "That's with a hired caterer and rentals. Doing the food and decor yourselves brings it down."
+    var fixed = at(E.fixed.typical, g);
+    var all = fixed;
+    var yours = fixed;
+    var changed = false;
+    tileEls.forEach(function (el) {
+      var t = TILE[el.getAttribute("data-tile")];
+      var s = state[t.id] || 0;
+      var typical = at(t.typical, g);
+      var now = s === 0 ? typical : s === 1 ? at(t.low, g) : 0;
+      all += typical;
+      yours += now;
+      if (s) changed = true;
+      el.setAttribute("data-state", s);
+      el.querySelector(".ev-price").textContent = money(
+        s === 2 ? typical : now
       );
-    }
-    extraEl.textContent = notes.join(" ");
-    extraEl.hidden = notes.length === 0;
+      el.querySelector(".ev-tag").textContent = TAG[s];
+      el.setAttribute(
+        "aria-label",
+        t.label +
+          ", " +
+          (s === 2 ? "skipped" : money(now) + (s === 1 ? ", care less" : "")) +
+          ". " +
+          NEXT[s] +
+          "."
+      );
+    });
 
-    var farm = farmNote(k, g);
-    farmEl.textContent = farm;
-    farmEl.hidden = !farm;
+    fixedEl.textContent = money(fixed);
+    labelEl.textContent = changed
+      ? "Yours so far"
+      : "Everything, at typical Maine prices";
+    wasEl.textContent = changed
+      ? "Everything was " + money(all) + "."
+      : "A one-day wedding with every usual piece.";
+    resetBtn.hidden = !changed;
+    statusEl.textContent =
+      (changed ? "Yours so far: " : "Everything: ") + money(yours);
+    countTo(yours);
   }
 
-  form.addEventListener("change", render);
-  guests.addEventListener("input", function () {
-    wanted = +guests.value;
+  tileEls.forEach(function (el) {
+    el.addEventListener("click", function () {
+      var id = el.getAttribute("data-tile");
+      state[id] = ((state[id] || 0) + 1) % 3;
+      if (!played) {
+        played = true;
+        track("budget_play");
+      }
+      render();
+    });
+  });
+  resetBtn.addEventListener("click", function () {
+    state = {};
     render();
   });
-  form.querySelectorAll(".gc-step").forEach(function (btn) {
+  guests.addEventListener("input", render);
+  box.querySelectorAll(".gc-step").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var next = +guests.value + +btn.getAttribute("data-step");
-      wanted = Math.max(+guests.min, Math.min(+guests.max, next));
+      guests.value = Math.max(E.guests.min, Math.min(E.guests.max, next));
       render();
     });
   });
@@ -162,10 +144,7 @@
 
   function track(name) {
     if (typeof gtag === "function") {
-      gtag("event", name, {
-        wedding_kind: kindName(+kindSel.value),
-        guests: +guests.value,
-      });
+      gtag("event", name, { guests: +guests.value });
     }
   }
 

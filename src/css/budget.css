@@ -99,7 +99,7 @@ nav.nav-landing.nav-opaque {
   transform: translateY(3px);
 }
 
-/* ── GUT CHECK CARD ── */
+/* ── EVERYTHING CARD: guests, the total, the tiles, the worksheet ── */
 .gc {
   background: var(--cream);
   color: var(--forest);
@@ -132,24 +132,8 @@ nav.nav-landing.nav-opaque {
   margin-bottom: 8px;
   padding: 0;
 }
-.gc select {
-  width: 100%;
-  font-family: "Jost", sans-serif;
-  font-size: 17px; /* 16px+ keeps iPhones from zooming in */
-  font-weight: 400;
-  color: var(--forest);
-  background-color: var(--white);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23171a12' stroke-width='1.5'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 16px center;
-  border: 1px solid rgba(var(--forest-rgb), 0.22);
-  border-radius: 0;
-  padding: 13px 44px 13px 14px;
-  appearance: none;
-  -webkit-appearance: none;
-  cursor: pointer;
-}
-.gc select:focus-visible,
+.ev-tile:focus-visible,
+.ev-reset:focus-visible,
 .gc-step:focus-visible,
 .gc input[type="range"]:focus-visible {
   outline: 2px solid var(--amber);
@@ -165,7 +149,7 @@ nav.nav-landing.nav-opaque {
 .gc-guests-head .gc-label {
   margin-bottom: 4px;
 }
-#gc-guests-out {
+#ev-guests-out {
   font-family: "Crimson Text", serif;
   font-size: 28px;
   line-height: 1;
@@ -241,45 +225,136 @@ nav.nav-landing.nav-opaque {
   margin-top: 2px;
 }
 
-/* Result */
-.gc-result {
-  margin-top: 22px;
-  padding-top: 20px;
+/* The total */
+.ev-total {
+  margin-top: 20px;
+  padding-top: 18px;
   border-top: 1px solid rgba(var(--forest-rgb), 0.14);
 }
-.gc-setup {
+.ev-label {
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--stone);
 }
-.gc-range {
+.ev-amount {
   font-family: "Crimson Text", serif;
-  font-size: clamp(36px, 3.4vw, 46px);
+  font-size: clamp(42px, 3.8vw, 54px);
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.05;
   color: var(--forest);
-  margin-top: 6px;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
 }
-.gc-note {
+.ev-was {
   font-size: 14px;
   color: var(--stone);
-  margin-top: 4px;
+  margin-top: 2px;
 }
-.gc-extra {
-  font-size: 14px;
-  line-height: 1.6;
+.ev-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* The tiles: in, care less, skipped */
+.ev-how {
+  font-size: 13px;
   color: var(--forest-ui);
+  margin-top: 16px;
+}
+.ev-tiles {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 6px;
   margin-top: 10px;
 }
-/* South Road Farm note, set apart under the number */
-.gc-farm {
-  font-size: 14px;
-  line-height: 1.6;
+.ev-tile {
+  width: 100%;
+  height: 100%;
+  min-height: 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 9px 10px 8px;
+  background: var(--white);
+  border: 1px solid rgba(var(--forest-rgb), 0.16);
+  color: var(--forest);
+  font-family: "Jost", sans-serif;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    opacity 0.2s,
+    transform 0.1s;
+}
+.ev-tile:hover {
+  border-color: var(--forest);
+}
+.ev-tile:active {
+  transform: scale(0.97);
+}
+.ev-name {
+  font-size: 12px;
+  line-height: 1.25;
   color: var(--forest-ui);
+}
+.ev-price {
+  font-family: "Crimson Text", serif;
+  font-size: 20px;
+  line-height: 1.1;
+  margin-top: auto;
+}
+.ev-tag {
+  min-height: 13px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 13px;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.ev-tile[data-state="1"] {
+  background: rgba(var(--amber-rgb), 0.12);
+  border-color: var(--amber);
+}
+.ev-tile[data-state="2"] {
+  background: transparent;
+  border-style: dashed;
+  opacity: 0.55;
+}
+.ev-tile[data-state="2"] .ev-price {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.ev-tile[data-state="2"] .ev-tag {
+  color: var(--stone);
+}
+.ev-fixed {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--stone);
   margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px dashed rgba(var(--forest-rgb), 0.18);
+}
+.ev-reset {
+  font: inherit;
+  color: var(--forest);
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-left: 4px;
+  text-decoration: underline;
+  text-decoration-color: var(--amber);
+  text-underline-offset: 4px;
+  cursor: pointer;
 }
 
 /* The one job */
@@ -322,13 +397,7 @@ nav.nav-landing.nav-opaque {
   max-width: 440px;
   color: var(--forest-ui);
 }
-.bl-ig {
-  font-size: 14px;
-  margin-top: 18px;
-  color: rgba(var(--cream-rgb), 0.78);
-}
-.gc-share,
-.bl-share {
+.gc-share {
   font: inherit;
   color: var(--forest);
   background: none;
@@ -443,70 +512,21 @@ nav.nav-landing.nav-opaque {
   margin-top: 10px;
 }
 
-/* ── NICK & ALEX ── */
-.bl-story {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  background: var(--forest);
-}
-.bl-story-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 560px;
-  object-fit: cover;
-  object-position: center 40%;
-}
-.bl-story-text {
-  padding: var(--pad-v) var(--pad-x-wide);
-  align-self: center;
-  max-width: 720px;
-}
-.bl-story-text h2 {
-  font-family: "Crimson Text", serif;
-  font-size: clamp(36px, 4vw, 56px);
-  font-weight: 300;
-  line-height: 1.05;
-  color: var(--white);
-  margin-top: 16px;
-}
-.bl-story-meta {
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(var(--cream-rgb), 0.5);
-  margin-top: 18px;
-}
-.bl-story-text p:not(.section-eyebrow):not(.bl-story-meta) {
-  font-size: 17px;
-  font-weight: 300;
-  line-height: 1.85;
-  color: rgba(var(--cream-rgb), 0.78);
-  margin-top: 24px;
-}
-.bl-story-text blockquote {
-  font-family: "Crimson Text", serif;
-  font-style: italic;
-  font-size: clamp(22px, 2.2vw, 28px);
-  line-height: 1.4;
-  color: var(--amber-light);
-  margin-top: 28px;
-  padding-left: 22px;
-  border-left: 1px solid rgba(var(--cream-rgb), 0.25);
-}
-.bl-story-cta {
+.bl-inside-cta {
+  max-width: 1200px;
+  margin: 40px auto 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px 28px;
-  margin-top: 40px;
+  gap: 16px 28px;
 }
-.bl-story-cta .btn-hero {
+.bl-inside-cta .btn-dark {
+  margin: 0;
+}
+.bl-inside-cta .ig-hint {
+  flex-basis: 100%;
   margin-top: 0;
-}
-.bl-share {
-  color: var(--cream);
-  font-size: 14px;
+  color: var(--forest-ui);
 }
 
 /* ── TABLET + MOBILE ── */
@@ -545,16 +565,9 @@ nav.nav-landing.nav-opaque {
   .bl-inside-list {
     grid-template-columns: 1fr 1fr;
   }
-  .bl-story {
-    grid-template-columns: 1fr;
-  }
-  .bl-story-photo img {
-    min-height: 0;
-    height: 420px;
-  }
 }
 
-/* Phones: the gut check and the button fit on the first screen */
+/* Phones: the total and the tiles fit together on one screen */
 @media (max-width: 599px) {
   nav.nav-landing,
   nav.nav-landing.scrolled,
@@ -605,10 +618,6 @@ nav.nav-landing.nav-opaque {
     font-size: 10.5px;
     margin-bottom: 6px;
   }
-  .gc select {
-    font-size: 16px;
-    padding: 11px 40px 11px 12px;
-  }
   .gc-step {
     width: 34px;
     height: 34px;
@@ -616,27 +625,46 @@ nav.nav-landing.nav-opaque {
   .gc-hint {
     display: none;
   }
-  .gc-result {
-    margin-top: 10px;
+  .ev-total {
+    margin-top: 12px;
     padding-top: 10px;
   }
-  .gc-setup {
+  .ev-label {
     font-size: 11px;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
   }
-  .gc-range {
-    font-size: 32px;
+  .ev-amount {
+    font-size: 38px;
     margin-top: 2px;
   }
-  .gc-note,
-  .gc-extra,
-  .gc-farm {
-    font-size: 13px;
-    line-height: 1.5;
+  .ev-was,
+  .ev-how,
+  .ev-fixed {
+    font-size: 12.5px;
   }
-  .gc-farm {
-    margin-top: 6px;
-    padding-top: 6px;
+  .ev-how {
+    margin-top: 10px;
+  }
+  .ev-tiles {
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .ev-tile {
+    min-height: 68px;
+    padding: 7px 8px 6px;
+  }
+  .ev-name {
+    font-size: 11.5px;
+  }
+  .ev-price {
+    font-size: 18px;
+  }
+  .ev-tag {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+  .ev-fixed {
+    margin-top: 8px;
   }
   .gc-cta {
     margin-top: 10px;
@@ -647,8 +675,5 @@ nav.nav-landing.nav-opaque {
   }
   .bl-inside-list {
     grid-template-columns: 1fr;
-  }
-  .bl-story-photo img {
-    height: 360px;
   }
 }
