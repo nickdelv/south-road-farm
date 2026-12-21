@@ -307,6 +307,26 @@ nav.nav-landing.nav-opaque {
   text-align: center;
   margin-top: 12px;
 }
+/* Shown only inside Instagram's own browser (budget.js) */
+.ig-hint {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+.gc-ig {
+  text-align: center;
+  font-weight: 500;
+  color: var(--forest);
+}
+.bl-why-cta .ig-hint {
+  max-width: 440px;
+  color: var(--forest-ui);
+}
+.bl-ig {
+  font-size: 14px;
+  margin-top: 18px;
+  color: rgba(var(--cream-rgb), 0.78);
+}
 .gc-share,
 .bl-share {
   font: inherit;

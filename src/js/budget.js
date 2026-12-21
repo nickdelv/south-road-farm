@@ -169,14 +169,25 @@
     }
   }
 
-  // "Get the full worksheet": Google's "Make a copy" page, in a new tab
+  // "Get the worksheet": Google's "Make a copy" page, in a new tab
   document.querySelectorAll(".js-worksheet").forEach(function (a) {
     a.addEventListener("click", function () {
       track("budget_worksheet");
     });
   });
 
-  // "Send it to yourself": the phone's own share menu, or copy the link
+  // Inside Instagram's own browser, Google doesn't know who you are, so the
+  // copy step asks you to sign in. Say how to open the page in a browser.
+  if (/Instagram/i.test(navigator.userAgent)) {
+    document.querySelectorAll(".js-ig-hint").forEach(function (el) {
+      el.hidden = false;
+    });
+  }
+
+  // "Send it to your partner": the phone's own share menu with a message
+  // already in it, or copy the link
+  var shareText =
+    "Want to sit down with this together? A free wedding budget worksheet, with typical Maine prices.";
   var canonical = document.querySelector('link[rel="canonical"]');
   var pageUrl = canonical ? canonical.href : location.href.split("#")[0];
   document.querySelectorAll(".js-share").forEach(function (btn) {
@@ -185,7 +196,11 @@
       track("budget_share");
       if (navigator.share) {
         navigator
-          .share({ title: "The Real Wedding Budget", url: pageUrl })
+          .share({
+            title: "The Real Wedding Budget",
+            text: shareText,
+            url: pageUrl,
+          })
           .catch(function () {});
       } else if (navigator.clipboard) {
         navigator.clipboard.writeText(pageUrl).then(function () {
